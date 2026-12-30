@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1414" height="1000" viewBox="0 0 1414 1000" role="img" aria-labelledby="title desc">
+  <title id="title">《晚归》拍摄排演单</title>
+  <desc id="desc">三个镜头依次从门口、左侧、右侧看信封。第二镜时人物还在门口。下方有机位图和两张只供核对的门口视野，展示换成矮隔板后提前露出的橙边。</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#dac6a7"/><stop offset=".72" stop-color="#f1ddbb"/><stop offset="1" stop-color="#c7ae8d"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" x2=".7" y1="0" y2="1">
+      <stop stop-color="#426468"/><stop offset="1" stop-color="#234348"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" x2="1">
+      <stop stop-color="#80695b"/><stop offset="1" stop-color="#544a41"/>
+    </linearGradient>
+    <g id="envelope">
+      <rect width="120" height="60" fill="#e85622"/>
+      <path d="M0 60L49 25H71L120 60" fill="#f47733"/>
+      <path d="M0 0L60 41L120 0" fill="#b6401d"/>
+      <path d="M0 0L60 35L120 0" fill="#ff8c44"/>
+      <circle cx="60" cy="35" r="6.3" fill="#913923"/>
+    </g>
+    <g id="board">
+      <rect width="340" height="245" fill="url(#shade)"/>
+      <path d="M0 0H340" stroke="#628384" stroke-width="4"/>
+      <path d="M14 0V245M326 0V245" stroke="#18393c" stroke-width="2" opacity=".65"/>
+      <path d="M17 1V245M329 1V245" stroke="#8ca59e" opacity=".36"/>
+      <path d="M0 6H340" stroke="#142e32" opacity=".52"/>
+    </g>
+    <g id="vase" fill="#795844">
+      <path d="M-11 0Q-24-18-7-38V-51H7V-38Q24-18 11 0Z"/>
+      <path d="M0-49Q0-79-25-109M2-49Q2-72 24-96" fill="none" stroke="#495344" stroke-width="2"/>
+      <path d="M-15-90Q-41-91-41-107Q-24-108-15-90M-12-87Q-22-110-9-120Q1-107-12-87M9-72Q15-98 35-97Q28-77 9-72M-2-65Q-24-67-29-81Q-8-83-2-65" fill="#4e614e"/>
+    </g>
+    <g id="back">
+      <rect width="348" height="166" fill="url(#wall)"/>
+      <path d="M0 0H58L10 166H0ZM83 0H193L148 166H35Z" fill="#fff4d4" opacity=".43"/>
+      <path d="M285 0V166M302 0V166" stroke="#aa9175" stroke-width="2"/>
+    </g>
+    <g id="camera" stroke="#234f51" stroke-width="2" fill="#fffdf7">
+      <path d="M-9-9L-13-16H13L9-9Z" fill="#234f51"/>
+      <rect x="-14" y="-8" width="28" height="19" rx="4"/>
+      <circle r="4" cy="1.5" fill="#234f51"/>
+    </g>
+  </defs>
+  <rect width="1414" height="1000" fill="#faf8f1"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#172e30">
+    <text x="53" y="44" font-size="15" font-weight="bold" letter-spacing="2.3" fill="#3a6667">TowardYou　 /　排演研究</text>
+    <text x="1361" y="44" font-size="15" text-anchor="end" fill="#536661">单一内景　·　无对白　·　三个镜头</text>
+    <text x="50" y="115" font-size="59" font-family="SimSun, Songti SC, serif" font-weight="bold" letter-spacing="7">晚归</text>
+    <text x="223" y="105" font-size="26">让观众比她早一镜发现那封信。</text>
+    <path d="M53 140H1361M53 516H1361M53 939H1361" stroke="#94a49a"/>
+    <g font-size="21" font-weight="bold">
+      <text x="53" y="176">01　她进门</text>
+      <text x="497" y="176">02　观众先看见</text>
+      <text x="941" y="176">03　她发现</text>
+    </g>
+    <g transform="translate(53 194)">
+      <rect width="420" height="236" fill="url(#wall)"/>
+      <path d="M0 0H420V14H0Z" fill="#614d43"/>
+      <path d="M95 14H205L125 236H15ZM218 14H239L159 236H138Z" fill="#fff0cb" opacity=".68"/>
+      <path d="M322 14H386V236H322Z" fill="#ae9477"/>
+      <path d="M328 14H382V236H328Z" fill="#e1cdb1"/>
+      <path d="M345 76H359V150H345Z" fill="#745e4a"/>
+      <use xlink:href="#envelope" transform="translate(190 148) scale(.33333)"/>
+      <use xlink:href="#board" transform="translate(50 98) scale(.94118 .563265)"/>
+      <path d="M0 0H24V236H0ZM396 0H420V236H396Z" fill="#352f2c"/>
+      <path d="M21 0H31V236H21Z" fill="#806555"/>
+      <path d="M398 0H403V236H398Z" fill="#9b7961"/>
+      <path d="M11 180H49" stroke="#b7a16e" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="12" cy="180" r="9" fill="#89744e"/>
+    </g>
+    <g transform="translate(497 194)">
+      <rect width="420" height="236" fill="url(#wall)"/>
+      <path d="M0 0H105L46 236H0ZM128 0H215L160 236H72Z" fill="#fff1ce" opacity=".57"/>
+      <path d="M12 0V236M28 0V236" stroke="#927c64" stroke-width="4" opacity=".7"/>
+      <path d="M0 183L400 134V236H0Z" fill="url(#side)"/>
+      <path d="M0 180L400 134 400 147 0 201Z" fill="#a97c54"/>
+      <path d="M0 178L400 133 400 137 0 185Z" fill="#d5955d"/>
+      <path d="M166 160L166 236M36 185V236" stroke="#433b32" stroke-width="2"/>
+      <use xlink:href="#vase" transform="translate(88 166) scale(.95)"/>
+      <path d="M176 163L234 151 258 154 239 158Z" fill="#5b493a"/>
+      <use xlink:href="#envelope" transform="matrix(.5 -.056 0 .55 179.5 127.5)"/>
+      <rect x="267" y="43" width="153" height="193" fill="url(#shade)"/>
+      <path d="M267 43H420" stroke="#628384" stroke-width="3"/>
+      <path d="M282 43V236M267 49H420" stroke="#18393c" stroke-width="2" opacity=".6"/>
+    </g>
+    <g transform="translate(941 194)">
+      <rect width="420" height="236" fill="url(#wall)"/>
+      <path d="M0 0H231L105 236H0ZM254 0H314L200 236H144Z" fill="#fff1ce" opacity=".56"/>
+      <path d="M330 0H420V236H330Z" fill="#a18c73"/>
+      <path d="M337 0H420V236H337Z" fill="#dcc5a3"/>
+      <path d="M357 50H374V175H357Z" fill="#78624d"/>
+      <path d="M121 138L315 160V236H121Z" fill="url(#side)"/>
+      <path d="M121 138L315 160V169L121 145Z" fill="#b88a60"/>
+      <path d="M121 137L315 159V162L121 140Z" fill="#d5955d"/>
+      <path d="M279 162V236M230 157V236" stroke="#433b32" stroke-width="2"/>
+      <use xlink:href="#envelope" transform="matrix(.327 .033 0 .365 190.8 125.5)"/>
+      <rect y="72" width="172.3" height="164" fill="url(#shade)"/>
+      <path d="M0 72H172" stroke="#628384" stroke-width="3"/>
+      <path d="M158 72V236M0 78H172" stroke="#18393c" stroke-width="2" opacity=".6"/>
+    </g>
+    <g font-size="18">
+      <text x="53" y="463">借她的眼睛看，门框交代位置。</text>
+      <text x="53" y="491">画面里不露一丝橙色。</text>
+      <text x="497" y="463">切到左侧，信封完整入画。</text>
+      <text x="497" y="491">她此刻仍停在门口。</text>
+      <text x="941" y="463">她向右走，换到落点的视野。</text>
+      <text x="941" y="491">同一封信从隔板右侧露出。</text>
+    </g>
+    <text x="53" y="560" font-size="21" font-weight="bold">俯视机位图</text>
+    <text x="583" y="558" font-size="16" text-anchor="end" fill="#536661">三个观察位置均高 1.60 米</text>
+    <path d="M609 545V913" stroke="#c1c9be"/>
+    <g transform="translate(302 847)">
+      <path d="M-203 0V-256H203V0" fill="none" stroke="#a5b0a6" stroke-width="3"/>
+      <rect x="-62" y="-245" width="124" height="30" rx="1" fill="#d1b390"/>
+      <rect x="-11" y="-224" width="22" height="8" fill="#e85622"/>
+      <path d="M-110 0L0-220L110 0" fill="none" stroke="#286463" stroke-width="2.3"/>
+      <path d="M0 0V-220" stroke="#b14d30" stroke-width="2.3" stroke-dasharray="5 5"/>
+      <rect x="-44" y="-114" width="88" height="8" fill="#234f51"/>
+      <path d="M-5-115L5-105M-5-105L5-115" stroke="#e85622" stroke-width="3.5"/>
+      <use xlink:href="#camera" transform="translate(-110 0) rotate(26.565)"/>
+      <use xlink:href="#camera"/>
+      <use xlink:href="#camera" transform="translate(110 0) rotate(-26.565)"/>
+      <path d="M19 0H83M76-5L83 0 76 5" fill="none" stroke="#885438" stroke-width="2"/>
+      <g font-size="16">
+        <text x="77" y="-222">橙色信封</text>
+        <text x="73" y="-115">隔板</text>
+        <text x="73" y="-92" fill="#536661">宽 1.60 米</text>
+        <text x="55" y="-21" text-anchor="middle" fill="#885438">走位</text>
+        <text x="-110" y="39" text-anchor="middle">② 左移 2 米</text>
+        <text x="0" y="39" text-anchor="middle">① 门口</text>
+        <text x="110" y="39" text-anchor="middle">③ 右移 2 米</text>
+        <text x="-179" y="-159">2 米</text>
+        <text x="-179" y="-49">2 米</text>
+      </g>
+      <path d="M-188-220V0M-193-220H-183M-193-110H-183M-193 0H-183" stroke="#8d988c" fill="none"/>
+    </g>
+    <text x="640" y="560" font-size="21" font-weight="bold">第二镜背面　/　她在门口看见什么？</text>
+    <text x="1361" y="558" font-size="16" text-anchor="end" fill="#536661">排演核对用，不拍</text>
+    <g font-size="17">
+      <text x="640" y="604">换成 1.32 米的隔板</text>
+      <text x="1013" y="604">保留矮板，把信封下移 20 厘米</text>
+    </g>
+    <g transform="translate(640 623)">
+      <use xlink:href="#back"/>
+      <use xlink:href="#envelope" x="114" y="35"/>
+      <path d="M0 53H348V166H0Z" fill="url(#shade)"/>
+      <path d="M114 54V95H234V54" stroke="#fff8e8" stroke-width="1.7" opacity=".7" fill="none" stroke-dasharray="5 5"/>
+      <circle cx="174" cy="65" r="4" fill="#fff8e8"/>
+    </g>
+    <g transform="translate(1013 623)">
+      <use xlink:href="#back"/>
+      <path d="M0 53H348V166H0Z" fill="url(#shade)"/>
+      <rect x="114" y="95" width="120" height="60" stroke="#fff8e8" stroke-width="1.7" opacity=".7" fill="none" stroke-dasharray="5 5"/>
+      <circle cx="174" cy="125" r="4" fill="#fff8e8"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="640" y="824" fill="#a03c1a">已经露出上沿 6 厘米</text>
+      <text x="1013" y="824" fill="#235959">门口完全看不见</text>
+    </g>
+    <g font-size="16" fill="#465a54">
+      <text x="640" y="855">中心点还被挡着，橙色却已露出 30%。</text>
+      <text x="1013" y="855">左、右机位都能看到整封信。</text>
+      <text x="640" y="901">虚线和白点标出被遮住的部分与中心。若想保留伏笔，也可以选左边。</text>
+      <text x="53" y="972">示意尺寸　/　原隔板高 1.60 米。信封竖放，宽 40 厘米、高 20 厘米，中心原高 1 米。现场复核遮挡与取景。</text>
+      <text x="1361" y="972" text-anchor="end">01　/　01</text>
+    </g>
+  </g>
+</svg>
