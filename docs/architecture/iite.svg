@@ -306,11 +306,11 @@
 
       <rect x="696" y="863" width="224" height="50" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
       <text x="707" y="882" font-size="11.6" font-weight="700" fill="#0F172A">resolutions 物理表 (决议缓存)</text>
-      <text x="707" y="902" font-size="10.3" fill="#475569">callKey 含 epoch · 存候选 Proposal</text>
+      <text x="707" y="902" font-size="10.1" fill="#475569">callKey 绑 rootId:epoch · 存 Proposal</text>
 
       <rect x="928" y="863" width="220" height="50" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
       <text x="939" y="882" font-size="11.6" font-weight="700" fill="#0F172A">receipts 物理表 (三态回执账本)</text>
-      <text x="939" y="902" font-size="10.3" fill="#475569">intentKey 含 epoch · 崩溃转 unknown</text>
+      <text x="939" y="902" font-size="10" fill="#475569">intentKey 绑 rootId:epoch · 崩溃 unknown</text>
     </g>
 
     <!-- =================================================================== -->
@@ -335,7 +335,7 @@
       <line x1="1336" y1="181" x2="1702" y2="181" stroke="#FECACA" stroke-width="1.1"/>
 
       <text x="1336" y="203" font-size="11.1" fill="#334155">· 边界隔离：拦截一切 Scratch / Proposal 与 view / watch 副作用</text>
-      <text x="1336" y="226" font-size="11" fill="#334155">· 纪元幂等：epoch 绑 callKey / intentKey，崩溃 0 重调，新委托 epoch+1</text>
+      <text x="1336" y="226" font-size="10.7" fill="#334155">· 决定归属：rootId:epoch 绑 callKey / intentKey，共享方法不串答</text>
       <text x="1336" y="249" font-size="11.1" fill="#334155">· 最小披露：按 contract 裁剪显式 $ref 切片后分流三类通道</text>
       <rect x="1336" y="266" width="366" height="24" rx="5" fill="#FEF2F2"/>
       <text x="1519" y="282" text-anchor="middle" font-size="10.8" font-weight="700" fill="#B91C1C">纯求值图跨越非确定性推理与外部不可逆动作的唯一窄口</text>
@@ -405,9 +405,9 @@
       <line x1="1336" y1="779" x2="1702" y2="779" stroke="#FECACA" stroke-width="1.1"/>
 
       <text x="1336" y="799" font-size="10.9" fill="#334155">· 异步 OCC 防过期：返回时复核活跃根、epoch 与输入摘要，过期即丢弃</text>
-      <text x="1336" y="820" font-size="10.9" fill="#334155">· 内核自动采集候选 readSet + 全单元/槽位 CAS（含存在与元数据）：</text>
-      <text x="1344" y="840" font-size="10.9" fill="#334155">核对至 head 读写集，无交集原子合入（禁非人工改 root / local_only）</text>
-      <text x="1344" y="860" font-size="10.9" font-weight="700" fill="#991B1B">有交集则拦截覆盖、保留人手新改动，并转入 conflict 待人裁决</text>
+      <text x="1336" y="820" font-size="10.6" fill="#334155">· 受托采纳：复核活跃 task(rootId,epoch) 显式 adopt_proposal 授权与检查通过</text>
+      <text x="1344" y="840" font-size="10.6" fill="#334155">经 (baseRev,head] 全单元/槽位 CAS 原子合入并同事务置 active:false 完结</text>
+      <text x="1344" y="860" font-size="10.8" font-weight="700" fill="#991B1B">前提失效或写冲突则拦截覆盖、保留人手新改动，转入 conflict 待人裁决</text>
       <rect x="1336" y="881" width="366" height="25" rx="5" fill="#FEF2F2"/>
       <text x="1519" y="897.5" text-anchor="middle" font-size="10.3" font-weight="700" fill="#7F1D1D">核验入账：拍板/决议 -&gt; resolutions | 采纳 -&gt; unit_versions | 回执 -&gt; receipts</text>
     </g>
@@ -443,7 +443,7 @@
       <rect x="492" y="995" width="40" height="18" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1"/>
       <text x="512" y="1008" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">OPS</text>
       <text x="540" y="1009" font-size="12.8" font-weight="700" fill="#0F172A">@towardyou/ops-std<tspan dx="8" font-size="11" font-weight="500" fill="#64748B">标准可插拔算子包</tspan></text>
-      <text x="492" y="1032" font-size="10.8" fill="#475569">几何遮挡 · 可逆运动学 · 流式 pick/filter · 文本与受控交付核验</text>
+      <text x="492" y="1032" font-size="10.4" fill="#475569">几何遮挡 · 可逆运动学 · filter / pick / adopt_proposal · 受控核验</text>
 
       <!-- Parallel Convergence Arrow: [SEED || VIEWS] -> OPS / CORE -->
       <line x1="918" y1="1015" x2="848" y2="1015" stroke="#57534E" stroke-width="2.1" marker-end="url(#arrow-stone)"/>
@@ -514,12 +514,12 @@
       <text x="866" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
       <text x="880" y="445.5" font-size="11.2" font-weight="700" fill="#1E3A8A">按需拉取 Unit · 四态 Overlay · 已缓存决议</text>
 
-      <!-- [5] Center-Top Operator.get -> Right Gate Dispatch (Corridor C<->R: x=1176..1308, cx=1241) -->
+      <!-- [5] Center-Top Operator.get -> Right Gate Dispatch (Corridor C<->R: x=1176..1308, cx=1242) -->
       <line x1="1176" y1="224" x2="1318" y2="224" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
-      <rect x="1194" y="197" width="16" height="16" rx="4" fill="#DC2626"/>
-      <text x="1202" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">5</text>
-      <text x="1215" y="209" font-size="11" font-weight="700" fill="#B91C1C">Pending 委托</text>
-      <text x="1241" y="243" text-anchor="middle" font-size="10.2" font-weight="600" fill="#991B1B">活跃 task 根触发</text>
+      <rect x="1182" y="197" width="15" height="15" rx="4" fill="#DC2626"/>
+      <text x="1189.5" y="208.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">5</text>
+      <text x="1201" y="208.8" font-size="10.2" font-weight="700" fill="#B91C1C">Pending / 受托采纳</text>
+      <text x="1242" y="242" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991B1B">活跃 task 根按连接触发</text>
 
       <!-- [6] Right Gate Verify -> Center-Bottom Authority (Corridor C<->R: cx=1241) -->
       <line x1="1322" y1="836" x2="1180" y2="836" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>

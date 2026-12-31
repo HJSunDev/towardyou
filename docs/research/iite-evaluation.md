@@ -2,7 +2,7 @@
 
 TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：用户可以长期布置并积累个人三维与二维空间，可以 60fps 连续推拉耦合机构，可以随时装卸弥补当前模型局限的代偿规则，还可以直接改连搭档智能体实际执行工作的步骤与次序。`IITE`（Interaction Is the Engine，交互即引擎）没有采用“外层三维界面 + 内层独立 Agent 主循环”的双层结构，而是将空间万物与搭档工作流统一收敛为四个正交原语——**单元（`Unit`）**、**叠层（`Overlay`）**、**算子（`Operator`）**、**门禁（`Gate`）**。
 
-我们在零第三方依赖的可执行参考微内核（微内核约 690 行、含标准算子共约 760 行，低于 `< 800 LOC` 上限；运行环境为当前工作机 Node.js 24.19.0 与内置 SQLite 3.53.3，未改动产品代码、未安装项目依赖、未调用在线模型）上实跑了 10 组主线反例套件、7 组多原语复合正向压力套件与 23 组契约及跨原语门禁接缝边界反例（共计 40 组确定性无头验证套件），总耗时 `< 1 s`；下列输入与判据可在开发时直接转为 `@towardyou/kernel` 无头单测。实测确认：四个原语与五张 SQLite 物理表无需隐藏编排循环、双引擎同步或第六张补丁表，即可闭合无特权离线完赛、60fps 双向连续直驱、千件无关陈设 `0 B` 上下文增量、含子根与高阶检查重映射及未走分支的深层做法克隆、在途共享规则保护与防候选删改规则自判、现场改料逐槽 `readAtRev` 与 `baseRev` 边界 `CAS`、`local_only` 跨版本混合闭包传递污点阻断、同槽位多轮澄清、`Gate` 全入口活跃 `task` 根可达待决核验、单次防占坑人工拍板及能力化回执崩溃恢复；相应工程代价是必须显式声明槽位引用契约、留存稀疏修订与决议摘要，并将反向直驱严格限制在数学可逆算子、就绪有限数输入与非历史定格引用之内。
+我们在零第三方依赖的可执行参考微内核（微内核 681 行、含标准算子共 771 行，低于 `< 800 LOC` 上限；运行环境为当前工作机 Node.js 24.19.0 与内置 SQLite 3.53.3，未改动产品代码、未安装项目依赖、未调用在线模型）上实跑了 10 组主线反例套件、14 组跨领域与多原语复合正向压力套件及 96 组契约、跨原语门禁接缝与独立黑盒对抗反例（共计 120 组规范化确定性无头验证套件），单脚本耗时均 `< 0.45 s`；下列输入与判据可在开发时直接转为 `@towardyou/kernel` 无头单测。实测确认：四个原语与五张 SQLite 物理表无需隐藏编排循环、双引擎同步、永久单元类别标签、全局可变校验附表或第六张补丁表，即可闭合无特权离线完赛（跨三维排演、活态曲轴活塞、二维文稿、关卡光照、电路热功耗、机械臂逆运动学、音频母带响度与桥梁桁架起拱安全共 8 类工作领域）、60fps 双向连续直驱、千件无关陈设 `0 B` 上下文增量、`Overlay.units[uid]` 字典键与 `Unit.id` 恒等防冷重启越权劫持与新建单元持久化、含子根与高阶检查重映射及未走分支的深层做法克隆、在途共享规则（含 `val` 规则阈值与代偿参数）统一锁定与防候选删改规则自判、跨修订分槽 `Proposal` 零撕裂预览与 `stabilize(scratch)` 仅驱动 `view` 根的零跨根污染、含 `filter` 的 `@atRev` 定格恒定、结构化 JSON 元组主键与缓存键下任意含 `:` / `|` 标识符的共享方法单元独立决定与回执归属（零串答零撞键）、`filter / pick / adopt_proposal` 三层分离与不可伪造 `AdoptEnvelope` 能力（纯筛选剩单项、仅挑选预览与伪造采纳信封绝不越权改写 `Base@head`，几何临界 `'unknown'` 经人工复核保持形状并受控落盘，受托 `adopt_proposal` 经 `CAS` 原子落盘并同事务停用完结委托，同轮并发冲突同步更新 `stepHost` 冲突态）、`Gate` 五入口对称绑定活跃 `task(rootId, epoch)` 实时重求与共用材料分步改料全单元 `CAS`、`local_only` 跨版本混合闭包传递污点阻断、同槽位多轮澄清、多委托位置参数防歧义与单次防占坑人工拍板及能力化回执崩溃恢复；相应工程代价是必须显式声明槽位引用契约、留存稀疏修订与决议摘要，并将反向直驱严格限制在数学可逆算子、就绪有限数输入与非历史定格引用之内。
 
 [整体架构设计](../architecture/iite.md)　·　[全局架构图](../architecture/iite.svg)　·　[首期几何与存储复核](iite-feasibility.md)　·　[首期交付与验收](../delivery/first-stage.md)
 
@@ -38,43 +38,43 @@ TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：�
 
 ### 2.2 三态活跃根按需拉取（`view | task | watch`）与版本通道隔离的值摘要早停
 
-- **取舍**：无后台轮询循环，仅从活跃根拉取并按职责隔离读写权限；早停缓存键按版本通道（`live`、`pinnedRev`、`atRev`）与 `epoch` 隔离且仅取决于直接上游输出值摘要，单轮记忆化同时纳入 `rootId` 与候选叠层基准修订及补丁内容摘要，跨单元经 `SlotHandle` 查外部回执时登记反向早停失效依赖。
+- **取舍**：无后台轮询循环，仅从活跃根拉取并按职责隔离读写权限；早停缓存键按版本通道（`live`、`pinnedRev`、`atRev`）、`rootId` 与 `epoch` 隔离且仅取决于直接上游输出值摘要，单轮记忆化同时纳入 `rootId`、视界修订 `horizonRev`、叠层求值模式（`pinnedOverlay / liveOverlay / atRevOverlay`）与候选补丁内容摘要，跨单元经 `SlotHandle` 查外部回执时登记反向早停失效依赖。
 - **收益**：未引用陈设恒为 `0` CPU 与 `+0 B` 上下文；上游变化未改变中间判断值时下游 `0` 重算、`0` 打扰；同屏并排打开现态 `@head` 与历史 `@atRev` 对照视口时无关提交触发 `0` 次冗余重算；同 `id` 异内容候选严格隔离求值，外部回执状态变更即时同步失效内存早停缓存（零重启脑裂）。
 - **代价与失效条件**：非 `Scratch` 求值需计算规范化结构摘要（数组 `undefined` 归一为 `null`、`-0` 归一为 `0`）；**失效条件**是 `Operator.get` 内严禁掺入系统当前时间、随机数或绕过 `SlotHandle` 的外部隐式读取，否则摘要漂移或遗漏失效通知。
 
-### 2.3 受限可逆直驱 `Operator.put`、定格只读屏障与纯内存 `Scratch` 叠层
+### 2.3 受限可逆直驱 `Operator.put`、定格只读屏障与纯内存 `Scratch` 视图根隔离
 
-- **取舍**：连续拖拽与机构拨动仅由可逆几何、位姿与单自由度运动学算子在核验上游参数 `ready` 且数值满足 `Number.isFinite` 后逆解回上游自由度槽位，写入内存 `Scratch`（遇 `SlotPtr.atRev !== undefined`、缺失上游或 `NaN / Infinity` 立即拒写并原子回滚内存改动），松手确认才合并为单次 SQLite 提交。
-- **收益**：60fps 双向连续操控全程微秒级本地闭环，`0` 磁盘 I/O、`0` 模型调用，权威修订历史不被拖拽中间态淹没，历史定格作品与断链上游亦绝不会被反写损坏为 `null`。
+- **取舍**：连续拖拽与机构拨动仅由可逆几何、位姿与单自由度运动学算子在核验上游参数 `ready` 且数值满足 `Number.isFinite` 后逆解回上游自由度槽位，写入内存 `Scratch`（遇 `SlotPtr.atRev !== undefined`、缺失上游或 `NaN / Infinity` 立即拒写并原子回滚内存改动）；`stabilize(overlay)` 仅将瞬时 `Scratch` 或预览 `Proposal` 挂载给 `view` 视图根（`task` 与 `watch` 根始终针对已落盘权威态求值，且 `pinned` 模式无条件忽略外部 `Overlay`），松手确认才合并为单次 SQLite 提交。
+- **收益**：60fps 双向连续操控全程微秒级本地闭环，`0` 磁盘 I/O、`0` 模型调用，权威修订历史不被拖拽中间态淹没，未松手试探绝不篡改在途 `@pinnedRev` 委托输出或触发未落盘 `watch` 误报警，历史定格作品与断链上游亦绝不会被反写损坏为 `null`。
 - **代价与失效条件**：支持反驱的算子须提供确定性有限数逆解，多解处按当前相位连续选支，超物理行程须确定性钳位而非抛异常。
 
-### 2.4 在途 `@pinnedRev` 依赖图锁定、候选 `evalInOverlay` 规则保护与逐槽 `readAtRev` 全单元 `CAS`
+### 2.4 统一四态版本解析代数、字典键恒等与零撕裂合成、纯函数 `evalInOverlay` 及当刻实时重验 `CAS`
 
-- **取舍**：锁 `pinnedRev` 的 `task` 将沿 `$ref` 直接求值的工作流、工作室共享检查与代偿依赖图统一固定于 `Base@pinnedRev`（不依赖空间 `parentId`），唯显式 `SlotPtr.live` 引用与候选 `ctx.evalInOverlay` 现场验算读取 `Base@head`；`evalInOverlay` 强制核验 `0 <= baseRev <= headRev`、前置锁定基准版已存在的算子规则槽位（`expr` 及指向 `expr` 的 `ref` 链）不被候选补丁覆写或删除自判，并维护逐槽实采读取版本表 `Map<"unitId:slot", readAtRev>`——仅当检查算子严格返回布尔通过 `ready: true` 时才将当次实读基线槽位记录或刷新为当前 `headRev`（未读到的早期其他检查已采槽位与返回 `false / "unknown" / pending / conflict` 的检查均保留原 `readAtRev` 不被覆盖）；`Gate.promoteProposal` 拦截越界 `baseRev`、未获活跃 `task` 上下文或最近一次检查未通过的非人工晋升，以及非人工对 `root`、已有算子规则及 `local_only`（含直接修改与新增 `$ref` 引用）的触碰，对单元存在性、元数据、拟写槽位、显式 `readSet`（按 `baseRev`）及实采槽位（逐槽按各自 `readAtRev`）执行完整 `CAS`。
-- **收益**：无需运行时热迁移，在途任务引用的共享规则既不受中途外部改规则干扰，也不会被模型候选夹带常量补丁或删规则单元自判穿透；多检查分步验算、`'unknown'` 待定改料或伪造未来 `baseRev` 均被 100% 拦截，且无需模型手填 `readSet`。
-- **代价与失效条件**：候选验算必须经由 `ctx.evalInOverlay(handle, candidate)` 执行；**失效条件**是跨槽位隐式业务约束若未连入校验算子则无法进入实采 `readSet`，故跨槽位不变量必须显式建模为校验算子。
+- **取舍**：首先在 `Overlay.units[uid]` 全入口强制字典键与 `Unit.id` 恒等不变量（`patch` 须为 `null` 或满足 `patch.id === undefined || patch.id === uid` 及普通对象 `slots` 的合法补丁，`mergeUnit` 与落盘统一盖戳 `id: uid`），并明确 `Proposal.baseRev` 专司 `(baseRev, headRev]` `CAS` 并发核验基线，现态预览与叠层验算统一在目标视界 `Base@horizonRev ⊕ units` 上合成未改槽位（消除跨修订半旧半新撕裂读）。在此基础上，普通求值与 `ctx.evalInOverlay` 合并为同一套四态版本解析代数（不靠 `expr / val` 语法猜测单元身份，亦不给 `Unit` 贴死永久类别标签）——锁 `pinnedRev` 的 `task` 在跨越显式 `SlotPtr.live: true` 材料输入边之前，处于 `pinned / pinnedOverlay` 锁定态，将整个 `$ref` 闭包（工作流、共享检查算子及 `val` 规则阈值与代偿参数，不依赖空间 `parentId`）统一固定于 `Base@pinnedRev`，完全忽略任何外部或候选补丁对该闭包单元或槽位的覆写与删除且不记入现场材料 `CAS` 读集；一旦跨越观察/检查接入实时材料的 `SlotPtr.live: true` 输入边（用户在 UI 中将现场材料接入 `UnitContract.accepts` 插孔时自动绑定；外层未设 `pinnedRev` 时直接处于此态），即切入 `live / liveOverlay` 态在 `Base@head ⊕ Proposal` 上读取最新现场材料与候选改动，并继续锁定既有 `expr`（及 `ref -> expr`）算子槽位防自判；`@atRev` 历史定格通道将视界 `horizonRev` 固定于 `atRev`，使内嵌 `SlotPtr.live: true` 与 `evalInOverlay` 全程钳位于 `Base@atRev ⊕ Proposal`（候选内更早 `@atRev` 引用则剥离补丁防伪造）。`evalInOverlay` 为 100% 纯函数（零跨调用可变校验表；同算子混调 `evalInOverlay` 与 `lookupResolution` 时自动将已执行叠层轨迹摘要拼入有效 `inputDigest` 防短路），强制核验整数 `0 <= baseRev <= horizonRev`；受托 `Gate.promoteProposal(proposal, { rootId, epoch })` 跳过内存 `cutoffCache`（已完成模型与人工决议照常 $O(1)$ 命中 SQLite `resolutions` 零重调），携局部 `overlayTrace` 在当刻 `Base@head` 实时重求 `root.target`，先拦截非法 `patch.id !== uid`（`invalid_proposal`）与任何企图删改在途锁定规则闭包（含 `val` 规则阈值槽位）的非人工补丁（`forbidden_rule_mutation`），再确认该候选被唯一 `ready` 选出且全部检查当刻均获 `ready: true`（否则若实读现场材料自 `baseRev` 变更则直报 `cas_slot_conflict`，检查自身未过报 `unpassed_overlay_validation`，未选出报 `task_in_conflict / unselected_proposal`），最后对单元存在性、元数据、拟写槽位与显式 `readSet` 做 `(baseRev, headRev]` `CAS`。
+- **收益**：零新增原语、零新增物理表，一次闭合四类深层耦合需求——在途委托的 `val` 规则阈值既不被外部改规则击穿也不被恶意候选篡改自判；同一张标准色卡等创造物可在委托 A 中经普通 `$ref` 作锁定验收标准、在委托 B 中经 `live: true` 作实时待调材料；含 `filter / evalInOverlay` 的 `@atRev` 定格快照跨后续改料与改规则 100% 逐字节恒定；多项检查共用同一现场材料分步改料时精确触发 `CAS`，同时个人在 `Scratch / view / watch` 中自由试探对正式委托 **0 污染**、冷重启 **0 内存校验状态丢失**且零手填 `readSet`。
+- **代价与失效条件**：观察与检查单元接入实时现场材料的插孔边须显式携带 `SlotPtr.live: true`（由 `UnitContract.accepts` 连线交互自动生成），且受托晋升需在当刻 `Base@head` 执行一次微秒级纯确定性重验；**失效条件**是跨槽位业务不变量必须显式连入委托工作流的校验算子，未连入委托图的临时个人检查不会阻断该委托晋升。
 
-### 2.5 委托纪元 `epoch` 与同槽位轮次子键 `subKey`
+### 2.5 委托归属 `(rootId, epoch)`、结构化无碰撞元组键与同槽位轮次子键 `subKey`
 
-- **取舍**：`resolutions` 主键定义为 `${epoch}:${unitId}:${slot}:${inputDigest}${subKey ? '#' + subKey : ''}`，`epoch` 随 `task` 根持久化，`subKey` 承载同一模型步内的多轮消歧澄清问答。
-- **收益**：同次委托崩溃重启 `0` 重调续跑；点“换一批”递增 `epoch` 正常求新并拒收旧纪元迟到返回；同一槽位内可完成多轮“模型追问 -> 人答 -> 拼入摘要重求提案”闭环而不新增物理表、不污染 `@pinnedRev`、不触发 `actor` 冲突。
-- **代价与失效条件**：反复“换一批”与多轮澄清会累积旧决议行，需在委托完结且无 `@atRev` 定格引用后归档清理。
+- **取舍**：`resolutions` 主键定义为 `JSON.stringify([rootId, epoch, unitId, slot, inputDigest, subKey ?? null])`（`receipts` 主键与内存 `valueMemo / cutoffCache / overlayTrace.reads / pinnedRuleSlots` 同步采用 `JSON.stringify([...])` 结构化元组编码，SQLite `@atRev` 快照查询使用内置 `json_extract` 精确提取字段匹配），`epoch` 随 `task` 根持久化，`subKey` 承载同一模型步内的多轮消歧澄清问答。
+- **收益**：彻底划清“共享工作能力”与“共享同一次决定”，并对任意含 `:` 或 `|` 等特殊分隔符的 `UnitId / RootId / SlotName` 100% 消除主键碰撞、缓存投毒、`@atRev` 跨委托串味与现场材料 `CAS` 切分失明——两份独立委托（如 `"t"` 与 `"t:1"`，即便同为 `epoch = 1` 且输入相同）共指工作室同一挑选、模型或外发单元时各自独立拍板、跨重启零串答；同一次联合委托内多分支共指同一选择单元则命中同一 `callKey` 只问 1 次；同委托崩溃重启 `0` 重调续跑，点“换一批”递增 `epoch` 正常求新并拒收旧纪元迟到返回，同槽位多轮澄清零新增物理表、零 `actor` 冲突。
+- **代价与失效条件**：多份独立委托与“换一批”会按 `(rootId, epoch)` 累积决议行，需在委托完结且无 `@atRev` 定格引用后归档清理。
 
 ### 2.6 共享引用 vs 完整做法克隆（`cloneRecipe`）vs 跨纪元静态定格（`takeSnapshot`）
 
-- **取舍**：共享 `$ref` 表示一改俱改；`cloneRecipe` 克隆复合 `Unit` 子树并同步重映射内部 `slots` 与子单元 `root.target` 中的普通及 `lazy` `$ref`（克隆出的子 `task` 根重置为停用态），未重绑外部引用转为 `$unbound`；`takeSnapshot` 在 `'val'` 模式抓取已就绪值（支持回溯已落定决议与外部回执，拒拍未就绪态），在 `'atRev'` 模式绑定 `SlotPtr.atRev` 并在快照通道内与调用方 `epoch` 无关地统一按 `rev <= atRev` 回溯当刻决议与回执。
-- **收益**：杜绝高阶 `filter` 或含子根的复合工作站克隆后静默回读旧房间；首次未走到的问人分支与选择共享拓扑完整保留；原委托停用或进入新纪元 `task` 后，`view` 与 `task` 读取同一 `@atRev` 定格单元得出逐字节一致的就绪结果，永不退回 `pending`。
-- **代价与失效条件**：克隆生成独立新子树后，修改原模板不再自动同步至副本；需长期跟随同一最新标准的多场作品应保持 `$ref` 共享引用。
+- **取舍**：共享 `$ref` 表示共用同一能力或数据源（多个独立 `task` 根共指同一选择单元时按 `rootId` 独立拍板，跨委托若要共享已拍板结果则 `$ref` 引用已采纳产出槽位或用快照）；`cloneRecipe` 克隆复合 `Unit` 子树并同步重映射内部 `slots` 与子单元 `root.target` 中的普通及 `lazy` `$ref`（克隆出的子 `task` 根重置为停用态），未重绑外部引用转为 `$unbound`；`takeSnapshot` 在 `'val'` 模式抓取已就绪值（指定 `opts.rootId` 时自动读取该委托根在 `snapRev` 的 `pinnedRev` 对齐求值视界，未传时按 `rev <= atRev` 回溯已落定决议与回执，拒拍未就绪态），在 `'atRev'` 模式绑定 `SlotPtr.atRev`（可选附 `rootId`）并在快照通道内以 `json_extract` 精确匹配槽位与摘要（并优先匹配指定 `rootId`）按 `rev <= atRev` 回溯当刻决议与回执。
+- **收益**：杜绝高阶 `filter` 或含子根的复合工作站克隆后静默回读旧房间；首次未走到的问人分支与同委托内的选择共享拓扑完整保留；外部后续改料、原委托停用或进入新纪元 `task` 后，`'val'` 抓拍在途锁定委托及 `view / task` 读取同一 `@atRev` 定格单元均得出逐字节一致的就绪结果，永不退回 `pending`。
+- **代价与失效条件**：克隆生成独立新子树后，修改原模板不再自动同步至副本；需长期跟随同一最新方法的多份独立工作可直接保持 `$ref` 共享引用而不串答。
 
-### 2.7 活跃 `task` 根统一门禁、单次人工裁决、受控决定防篡改与防占键锁死
+### 2.7 五入口对称活跃 `task(rootId, epoch)` 门禁、不可伪造 `AdoptEnvelope` 能力、`'unknown'` 临界人工复核与单次人工裁决
 
-- **取舍**：无根 `evalSlot` 产出的 `rootId: null` 待决项仅供只读诊断，内核对外层活跃叠层强制盖戳 `overlayTier = effOv?.tier ?? (rq.overlayTier || null)`（阻断借空串 `""` 伪造顶层上下文），`Gate` 的 `dispatchModel / resolveModel / resolveHuman / releaseExternal` 全入口统一要求绑定 `Base@head` 中仍满足 `kind === "task" && active === true && epoch === req.epoch` 的活跃 `task` 根并从 `root.target` 重求确认无上游 `conflict` 且目标请求仍可达待决；`Gate.resolveHuman` 在写库入口首先强制核验 `actor === "human"`（非人工调用直接返回 `uncommissioned_actor` 且绝不落库占键），对合法提交执行单次插入（重复提交报 `already_resolved`）、校验 `options` 归属并同步清理缓存；读侧 `ctx.lookupResolution("human", subKey)` 保留 `actor === "human"` 纵深复核，受控交付槽位经 `controlled_deliverable` 核对原选 `UnitId`。
-- **收益**：根绝零活跃 `task` 根旁路落盘、在途根变更为 `watch` 或改绑目标后的迟到模型落库、双视口并发抢答覆写、重启前后决定翻盘及未委派主体抢占单次 `callKey` 锁死真人拍板，同时 100% 拦截模型制表偷换决定及同内容冒充本人决定。
-- **代价与失效条件**：机械核验仅覆盖具备明确身份引用、数值边界或受控词表的槽位；开放性文字润色仍需人眼审阅。
+- **取舍**：无根 `evalSlot` 产出的 `rootId: null` 待决项仅供只读诊断，内核对外层活跃叠层强制盖戳 `overlayTier = effOv?.tier ?? (rq.overlayTier || null)`；`Gate` 五个入口统一强制绑定 `Base@head` 中仍满足 `kind === "task" && active === true && epoch === auth.epoch` 的特定活跃 `task` 根并从 `root.target` 实时重求核验。标准流转算子严格拆为三层：形状保持 `filter`（对数组输入恒返 `Proposal[]`，对先挑后查的单个 `Proposal` 输入保持单个 `Proposal`；绑定 `check` 时严禁包裹 `Proposal` 的伪造对象借 `verdict: true` 绕过 `evalInOverlay`；遇几何贴边等 `ready: "unknown"` 时仅对未淘汰候选发起人工复核，人工确认后经 `ctx.approveUnknown` 登记并保持 `Proposal[] / Proposal` 形状）、单项收敛 `pick_first / human_pick / choose_one_or_ask`（产出裸 `Proposal` 供 `view` 试摆预览，零 `Base@head` 自动写入）与唯一声明 `allowAdopt: true` 的可装卸末端 `adopt_proposal`（仅受非数组单个 `Proposal` 并经 `ctx.mintAdopt` 签发登记于内核私有 `WeakSet` 的不可伪造 `AdoptEnvelope` 能力，直连数组输入即报 `unpicked_proposal_list`，`Gate.resolveModel` 入口同步拒收伪造 `kind: "adopt_proposal"` 载荷）。受托 `Gate.promoteProposal` 强制要求 `root.target` 实时重求得出内核签发的 `AdoptEnvelope` 能力（未接 `adopt_proposal` 或伪造 JSON 字面量一律报 `uncommissioned_adoption`）且全部检查当刻获 `ready: true`（或为经本次真实 `actor === "human"` 决议正式放行且实读基线材料在 `(baseRev, headRev]` 无变更的 `'unknown'` 检查项），经 `(baseRev, headRev]` `CAS` 校验后在同一 SQLite 事务中合入 `proposal.units` 并将该 `task` 根置 `active: false` 完结（同轮 `stepHost()` 并发冲突时同步将 `outcomes[rootId]` 更新为 `conflict`；本人 `{ actor: "human" }` 主动采纳不受此限）；`Gate.resolveHuman` 在入口强制核验 `actor === "human"` 防旁路占键锁死，对无 `rootId` 位置参数调用在多活跃委托可达同一槽位时以 `ambiguous_task_root` 拒收防盲猜串写，并按结构化元组主键执行单次插入。
+- **收益**：彻底消除“只筛选工作流碰巧筛剩 1 项 `[B]`、仅挑选试看或恶意模型输出 `{ kind: "adopt_proposal" }` 伪造信封并跳过 `filter` 即凭空获得正式改写权”的越权隐患，打通几何临界 `'unknown'` 经人工复核正式落盘的完整闭环，同时让纯本地确定性零 `pending` 受托采用工作流在主机右环 `stepHost()` 中一步自动完成落盘与单次委托停用完结；继续 100% 阻断跨根偷渡、迟到模型覆盖、位置参数多委托串写、双视口抢答及模型制表偷换决定。
+- **代价与失效条件**：需自动写入 `Base@head` 的委托工作流必须在挑选步之后显式接上 `adopt_proposal` 末端单元；机械核验仅覆盖具备明确身份引用、数值边界或受控词表的槽位，开放性文字润色仍需人眼审阅。
 
-### 2.8 外部三态诚实回执、活跃根无冲突放行复核、能力化协同查回执与纪元受控重放
+### 2.8 外部三态诚实回执、活跃根无冲突放行复核、能力化协同查回执与归属重放
 
-- **取舍**：`receipts` 主键与决议表统一对齐为 `${epoch}:${unitId}:${slot}:${payloadDigest}`；跨单元协同核查外部回执须持 `SlotPtr.lazy` 签发的 `SlotHandle` 调用 `ctx.lookupReceipt(payloadDigest, targetHandle)` 并登记反向早停失效依赖；`Gate.releaseExternal` 在落盘 `in_flight` 前强制从 `Base@head` 活跃 `task` 根 `root.target` 重求，确认当前无任何上游或协同前提 `conflict` 且实时产出的 `inputDigest / payloadDigest` 与 `Signoff` 完全一致，随后先落盘 `in_flight` 再调适配器，获明确回执标 `confirmed`，超时或断连标 `unknown`（每次状态更新同步失效依赖槽位缓存）；内核启动时原子将遗留 `in_flight` 清扫为 `unknown`（`interrupted_in_flight`），算子遇 `unknown` 统一返回 `conflict: unknown_external_outcome`。
+- **取舍**：`receipts` 主键与决议表统一对齐为 `JSON.stringify([rootId, epoch, unitId, slot, payloadDigest])`；跨单元协同核查外部回执须持 `SlotPtr.lazy` 签发的 `SlotHandle` 调用 `ctx.lookupReceipt(payloadDigest, targetHandle)` 并按 `JSON.stringify([unitId, slot])` 登记反向早停失效依赖；`Gate.releaseExternal` 在落盘 `in_flight` 前强制从 `Base@head` 活跃 `task` 根 `root.target` 重求，确认当前无任何上游或协同前提 `conflict` 且实时产出的 `inputDigest / payloadDigest` 与 `Signoff` 完全一致，随后先落盘 `in_flight` 再调适配器，获明确回执标 `confirmed`，超时或断连标 `unknown`（每次状态更新同步失效依赖槽位缓存）；内核启动时原子将遗留 `in_flight` 清扫为 `unknown`（`interrupted_in_flight`），算子遇 `unknown` 统一返回 `conflict: unknown_external_outcome`。
 - **收益**：彻底阻断共享前提已陷 `conflict` 或 `livePtr` 材料已改后的过期不可逆外发，闭合跨单元回执查询的 `OCap` 边界与内存/SQLite 早停一致性；进程在外部调用飞行途中掉电重启后绝不卡在 `pending` 自旋或盲目重发；人在核实外部未送达或删除本地旧导出文件后，显式新开委托（`epoch + 1`）配本人新 `Signoff` 即可受控执行。
 - **代价与失效条件**：本机账本只能诚实记录本机观测到的回执状态，无法替缺少幂等查询接口的外部系统消除断连瞬间的真实不确定性。
 
@@ -86,7 +86,7 @@ TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：�
 
 ## 3. 可执行反例与边界验证定量核账
 
-以下 10 组架构主线反例 `(a)`～`(j)`、23 组契约与跨原语门禁接缝边界反例（`P1`～`P12`、`F1`～`F11`）及 7 组多原语复合正向压力测试（`S1`～`S7`），均在零第三方依赖的可执行参考微内核（微内核约 690 行、含标准算子共约 760 行，低于 `< 800 LOC` 上限；Windows · Node.js 24.19.0 · 内置 SQLite 3.53.3）上 100% 实跑通过，全部 40 组套件总耗时 **`< 1 s`**，开发时可直接转为 `@towardyou/kernel` 无头单测：
+以下 10 组架构主线反例 `(a)`～`(j)`、14 组跨领域与多原语复合正向压力测试（`S1`～`S7`、`R4_P1`、`R4_P9`、`R4_P10`、`J5_09`、`J6_06`、`J7_10`、`J8_11`）及 96 组契约、跨原语门禁接缝与独立黑盒对抗反例（`P1`～`P12`、`F1`～`F11`、`R4_P2`～`R4_P8`、`R5_1`～`R5_8`、`R6_1`～`R6_6`、`J5_01`～`J5_08`、`J5_10`～`J5_12`、`J6_01`～`J6_05`、`J6_07`～`J6_12`、`J7_01`～`J7_09`、`J7_11`～`J7_12`、`R8_1`～`R8_8`、`J8_01`～`J8_10`、`J8_12`），均在零第三方依赖的可执行参考微内核（微内核 681 行、含标准算子共 771 行，低于 `< 800 LOC` 上限；Windows · Node.js 24.19.0 · 内置 SQLite 3.53.3）上 100% 实跑通过，全部 12 个验证脚本共 120 组套件单脚本耗时均 **`< 0.45 s`**，开发时可直接转为 `@towardyou/kernel` 无头单测：
 
 | 套件 | 鉴别性反例构造 | 脆弱设计的典型失败表现 | 可执行模型实测定量结果 | 守护不变量 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -106,7 +106,7 @@ TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：�
 | 边界反例 | 异常或越界构造 | 实测结果 |
 | :--- | :--- | :--- |
 | **`P1` 高阶检查克隆与句柄伪造** | 含 `filter` 工作流跨房克隆（漏重绑、显式重绑、内部子检查）及算子伪造/盗用跨单元 `SlotHandle` | `lazyPtr` 漏绑报 `unbound_external_ref`，显式重绑与子检查自动重映射通过；伪造与盗用句柄 100% 报 `invalid_slot_capability` |
-| **`P2` 在途改料与零手填 `readSet`** | 模型产出无 `readSet` 提案，等人挑图期降隔板至 `1.32 m`（并篡改未来检查规则）后重筛或强行晋升 | `evalInOverlay` 护住原检查规则并按 `Base@head` 当场筛除露边 `prop_A`；强行晋升被内核实采 `readSet` 在 `part:box` 处以 `cas_slot_conflict` 拦截 |
+| **`P2` 在途改料与零手填 `readSet`** | 模型产出无 `readSet` 提案，等人挑图期降隔板至 `1.32 m`（并篡改未来检查规则）后重筛或强行晋升 | `evalInOverlay` 护住原检查规则并按 `Base@head` 当场筛除露边 `prop_A`；强行晋升经当刻活跃 `task` 重求追踪在 `part:box` 处以 `cas_slot_conflict` 拦截，新现场合规 `prop_B` 正常晋升 |
 | **`P3` 工作室共享规则 `@pinnedRev`** | 在途 `run1` 等待期修改房间级共享规则 `chk_shared` 与桌上代偿 `comp_desk`，同时测试 `livePtr` | 在途 `run1` 与子目标委托保持旧规则正常落盘；显式 `livePtr` 实时读新备注；新开 `run2` 读取新规则 |
 | **`P4` 同槽位多轮澄清回流** | 二维受控文稿流中模型连续发起 2 轮 `clarify` 追问，人作答（含非法选项拦截）后拼入载荷求取终稿 | `subKey` 派生 `#h0 / #m1 / #h1 / #m2` 零改表跑通 2 轮追问闭环并产出忠实摘要，零 `uncommissioned_actor` 冲突 |
 | **`P5` `in_flight` 掉电与跨纪元恢复** | 外部适配器写完 `in_flight` 后模拟掉电关库重启；随后人在 `epoch=2` 携新 `Signoff` 重发/重导出 | 启动自动将遗留 `in_flight` 清扫为 `unknown`（`interrupted_in_flight`）并报 `conflict`，同纪元 `0` 重发；`epoch=2` 配新 `Signoff` 正常放行 |
@@ -118,7 +118,7 @@ TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：�
 | **`P11` 幻觉算子隔离与 `local_only` 保护** | 动态提案含未注册算子名 `hallucinated_llm_op`；非人工提案尝试新建或降级 `local_only` 单元 | 未知算子转局部 `unknown_operator` 被 `filter` 剔除，全局 `stabilize()` 零崩溃；`local_only` 篡改 100% 拦截 |
 | **`P12` `watch` 与 `task` 共指共享算子** | 隔板 `1.60 -> 1.40 -> 1.32 m` 过程中 `watch` 与 `livePtr` `task` 共指同一 `geom_occlusion` | `1.40 m` 下游重算 **`0 次`**；`1.32 m` 时 `watch` 零级联写库浮出提醒，`task` 独立重求互不干扰 |
 
-针对跨原语组合压力与门禁接缝越界场景，7 组复合正向压力测试 `S1`～`S7` 与 11 组跨原语接缝防御反例 `F1`～`F11` 的实测结果如下：
+针对跨原语组合压力、多领域规模压测、对称门禁接缝与多轮零历史独立黑盒对抗场景，14 组复合与跨领域正向压力测试（`S1`～`S7`、`R4_P1`、`R4_P9`、`R4_P10`、`J5_09`、`J6_06`、`J7_10`、`J8_11`）及 84 组跨原语接缝与独立黑盒对抗反例（`F1`～`F11`、`R4_P2`～`R4_P8`、`R5_1`～`R5_8`、`R6_1`～`R6_6`、`J5_01`～`J5_08`、`J5_10`～`J5_12`、`J6_01`～`J6_05`、`J6_07`～`J6_12`、`J7_01`～`J7_09`、`J7_11`～`J7_12`、`R8_1`～`R8_8`、`J8_01`～`J8_10`、`J8_12`）的实测结果如下：
 
 | 复合与接缝套件 | 压力或越界构造 | 实测结果 |
 | :--- | :--- | :--- |
@@ -131,15 +131,48 @@ TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：�
 | **`S7` 500 件落盘去重与跨重启定格** | 磁盘 SQLite 写入 500 件共享 32KB 原件陈设，模型步落定后拍 `@atRev` 快照、改工作室标题并关库重启 | 500 件陈设 `blobs` 恒仅存 **`1`** 份且提示词零泄露；重启后定格视图 `0` 模型调用、输出摘要逐字节一致 |
 | **`F1` `local_only` 传递污点与引桥拦截** | 非人工提案新增指向 `local_only` 单元的 `$ref`；将模型步经中间 `scope` 单元传递连至 `local_only` 单元后派发 | 非人工引桥被 `forbidden_local_only_reference` 拒收；`Gate.dispatchModel` 以 `local_only_disclosure_blocked` 阻断外发（本地 `view` 照常可用） |
 | **`F2` `@atRev` 跨纪元与回执定格一致性** | `epoch=1` 落定人选 `'vB'` 与外部回执后定格 `@atRev`，在 `epoch=2` 改选 `'vA'` 后由 `view` 与 `epoch=2` `task` 同读定格版及无参 `'val'` 快照 | `view` 与 `epoch=2` `task` 读取人选与外部回执定格均逐字节一致（恒为 `'vB'` 与原确认回执），无参 `'val'` 快照正常落定 |
-| **`F3` 伪造未来 `baseRev` 与同 `id` 候选隔离** | 候选携带 `baseRev: 999999 / -1 / 0.5` 企图绕过写 `CAS` 覆盖人手 `y=0.75`；同批 `filter` 传入两个同 `id` 异内容候选 | 越界 `baseRev` 在 `resolveModel / evalInOverlay / promoteProposal` 全入口报 `invalid_base_rev`；同 `id` 失格候选按内容摘要隔离筛除且实采 `readSet` `CAS` 生效 |
+| **`F3` 伪造未来 `baseRev` 与同 `id` 候选隔离** | 候选携带 `baseRev: 999999 / -1 / 0.5` 企图绕过写 `CAS` 覆盖人手 `y=0.75`；同批 `filter` 传入两个同 `id` 异内容候选 | 越界 `baseRev` 在 `resolveModel / evalInOverlay / promoteProposal` 全入口报 `invalid_base_rev`；同 `id` 失格候选按内容摘要隔离筛除且晋升重验 `CAS` 生效 |
 | **`F4` 能力化查回执与早停缓存同步失效** | 零 `$ref` 单元以裸字符串、伪造对象或盗用句柄跨作用域查私有回执；预热 `guard_2` 早停缓存后令首项外发断连落入 `unknown` | 越权查回执 100% 报 `invalid_slot_capability`；首项变 `unknown` 时反向依赖即时失效缓存，内存与重启 SQLite 一致报 `invalidated_joint_signoff` |
 | **`F5` `resolveHuman` 防占键锁死与根屏障** | 未委派 `actor: "model"` 抢调 `resolveHuman` 企图锁死真人；向已取消 `epoch=0` 任务、`view` 根及 `Scratch` 提交人工答复 | 未委派写入在入口即拒（`uncommissioned_actor`）且零落库，真人随后正常拍板 `'opt_B'`；已取消任务与非 `task` 根写入 100% 拒收 |
 | **`F6` `cloneRecipe` 子根重映射与防候选自判** | 克隆含内部 `watch / task` 子根的工作站至 `room2`；模型提交夹带 `chk_vis: { pass: val(true) }` 的自判 `Proposal` | 子 `watch` 根自动重映射至 `r2_st_guard`（子 `task` 根重置停用），零旧房回读；自判提案在 `evalInOverlay` 被锁定规则筛除且晋升报 `forbidden_rule_mutation` |
 | **`F7` `scope: null`、断链 `put` 与摘要同构** | 调 `discover({ scope: null })`；对缺上游 `$ref` 的机构或 `NaN / Infinity` 调 `put`；对比含 `[1, undefined, -0]` 提交前后摘要 | `scope: null` 精确仅返顶层单元；非法 `put` 抛错并原子回滚 `Scratch`（零 `null` 落盘损坏）；提交前后结构 `Digest` 100% 同构 |
 | **`F8` 外部放行活跃根无冲突与实时载荷复核** | 首项断连致次项 `t2` 在 `Base@head` 已陷 `invalidated_joint_signoff` 冲突，或 `livePtr` 文稿已改版后，拿旧待决请求调 `releaseExternal` | `releaseExternal` 重求 `root.target` 检出根已冲突或待决 `payloadDigest` 已变，100% 拒发旧请求，仅最新就绪 `reqV2` 获准放行 |
-| **`F9` 多检查与 `'unknown'` 逐槽 `readAtRev` `CAS`** | 候选在 `rev=2` 过门口遮挡检查，`rev=3` 降隔板至 `1.32 m` 后经不读隔板的机位检查通过，或单检查在改料后返回 `'unknown'`，随即强行晋升 | 逐槽 `readAtRev` 保留隔板槽位旧读取版本 `2` 不被正交检查或 `'unknown'` 覆盖，晋升均被 `cas_slot_conflict` 拦截，正式现场零违规露边 |
+| **`F9` 多检查与 `'unknown'` 实时重验 `CAS`** | 候选在 `rev=2` 过门口遮挡检查，`rev=3` 降隔板至 `1.32 m` 后经不读隔板的机位检查通过，或单检查在改料后返回 `'unknown'`，随即强行晋升 | 晋升时从活跃 `task` 根在 `Base@head` 实时重求全部检查，捕获隔板自 `baseRev` 变更致前项或 `'unknown'` 未通过，均以 `cas_slot_conflict` 拦截，正式现场零违规露边 |
 | **`F10` 零活跃 `task` 根阻断与 `overlayTier` 强制盖戳** | 全库 `task` 根皆停用时以无根 `PendingReq` 调 `Gate` 全入口；算子在 `Scratch` 内返回 `overlayTier: ""` 企图伪造顶层请求派发模型 | 无根请求在 `dispatchModel / resolveHuman / releaseExternal` 全数拒收；空串伪造被内核强制盖戳为 `'scratch'` 并由门禁拦截 |
 | **`F11` 根节点变种/改绑防迟到落库与内嵌定格排除** | 模型在途期间将 `t1` 改为只读 `watch` 根、将活跃 `t2` 改绑新目标后回填旧结果；输入槽以 `expr` 包裹 `@atRev=0` 引用走 `discover` | 变种根与改绑根的迟到模型返回均被拒收零落库；`discover` 递归扫描 `collectRefs` 准确排除 `expr` 内嵌历史定格单元 |
+| **`R4_P1` 第三领域（关卡光照与帧预算）离线完赛** | 零内核改动注册游戏关卡光照对比度与帧耗时预算算子，测撤根静默、`local_only` 性能面板隐藏、拔除代偿与禁模型完赛 | 撤根求值 **`0 次`**；模型发现自动隐藏私有 HUD；硬禁模型拔代偿后纯算子筛出合规预设 **`preset_crisp_60fps`** |
+| **`R4_P2` `evalInOverlay` 内 `@atRev` 历史基线免疫** | 退化候选补丁同时改写被 `@atRev=1` 定格引用的基准评分单元，企图在叠层验算中伪造历史基线蒙混过关 | `@atRev` 强制走无补丁历史快照通道筛除退化候选，强行晋升以 `unpassed_overlay_validation` 拦截 |
+| **`R4_P3` 多检查部分通过拒收与 `ref` 中继改绑 `CAS`** | 候选过检查 A 但败于检查 B 后强行晋升；候选通过经 `alias_u:cur -> mat_good` 的检查后将中继 `ref` 改绑 `mat_bad` 再晋升 | 基线未变的部分未过候选报 `unpassed_overlay_validation`；中继 `ref` 改绑被实时重求捕获并以 `cas_slot_conflict` 拦截 |
+| **`R4_P4` 非人工提案五路特权升级矩阵** | 非人工提案分别尝试删 `local_only` 单元、清空 `local_only` 契约、删带 `root` 单元、`expr` 深层嵌套引 `local_only`、改写 `ref->expr` 规则别名 | 五路越权分别精确拦截于 `forbidden_local_only_mutation`、`forbidden_root_mutation`、`forbidden_local_only_reference` 与 `forbidden_rule_mutation` |
+| **`R4_P5` 跨版本双向 `local_only` 披露污点阻断** | 任务锁 `pinnedRev=1` 后人在 `rev=2` 将上游升级为 `local_only`；或单元在 `rev=1` 为 `local_only`、`rev=2` 脱敏公开后经 `@atRev=1` 回读外发 | 现态追加私密与历史定格回读私密两路模型派发均 100% 报 `local_only_disclosure_blocked`（外发 **`0 次`**） |
+| **`R4_P6` 能力化回执 3 跳下游早停失效一致性** | 预热 3 跳下游 `cutoffCache` 后令上游外部动作断连转 `unknown`，不提交新单元直接对比内存 `stabilize()` 与冷重启结果 | 反向回执依赖穿透 3 跳同步失效早停缓存，内存与 SQLite 冷重启一致报 `tier1_joint_conflict` |
+| **`R4_P7` 多分支 `put` 同单元旧 `Scratch` 保全与环拦截** | `Scratch` 已存同单元合法拖拽值时，双输出 `put` 次支触碰 `@atRev` 或产出 `NaN`，以及对循环 `ref` 链调 `put` | 三类异常均确定性抛错并原子恢复同单元既有 `Scratch` 合法试摆槽位，零半截脏写残留 |
+| **`R4_P8` 并行多委托共享算子多轮 `subKey` 澄清隔离** | 不同 `epoch` 的双活跃委托共指同一 `model_step` 各自走异向多轮追问，中途取消其一并落盘重启 | 已取消委托迟到子键返回被拒，存活委托终稿跨重启 **`0 次`**模型重调完整恢复 |
+| **`R4_P9` 菱形共享选择 + `livePtr` + 子根深层克隆** | 克隆内部双分支共指同一选择单元、含外部 `livePtr` 及 `watch / task` 子根的复合套件至新房间并激活 | `live: true` 标记与子 `watch` 根完整保留（子 `task` 重置停用），菱形共指仅问人 **`1 次`**同时落定双分支 |
+| **`R4_P10` `1 -> 1,000` 单元扩展与千件在场 60fps P95** | 磁盘库从 1 增至 1,000 件共享纹理单元，逐档测 Blob 数、提示词增量及千件在场时 600 帧双向逆解延迟分布 | 千件唯一 Blob 恒为 **`1`**、提示词增量 **`0 B`**；600 帧中位 **`< 0.05 ms`、P95 `< 0.1 ms`**（远低于 `16.7 ms` 帧预算），`0` 落盘、`0` 模型 |
+| **`R5_1` 已取消委托借旁路活跃任务防偷渡（审查实验 1）** | 委托 `t1` 产出候选后取消，同时存在无关活跃委托 `t2`（待决、冲突或已选他案），分别传 `t1` 或借 `t2` 偷渡晋升 `t1` 候选 | 传已取消 `t1` 报 `stale_epoch_or_inactive_root`，借活跃 `t2` 偷渡报 `unselected_proposal / task_in_conflict`，迟到模型返回同步拒收 |
+| **`R5_2` 共用隔板双检查四拓扑分步改料失效（审查实验 2）** | 门口遮挡 `J_door` 与高位机位 `J_cam` 共读同一 `part:box`，在 `查1->降板->查2`、`先查后挑`、`先挑后查`、`K1->人挑->K2` 四拓扑下降板至 `1.32 m` 后跑通 `J_cam` 再晋升露边 `prop_A` | 后项 `J_cam` 通过绝不掩盖前项失效，四种拓扑下 `prop_A` 100% 以 `cas_slot_conflict` 拦截；`1.32 m` 下双检皆过的 `prop_B` 正常晋升 |
+| **`R5_3` 个人自由试探关闭零污染正式委托（审查实验 3）** | 搭档正式委托选定 `prop_A` 后，人在 `Scratch`、`view` 根、临时任务及无根 `evalSlot` 中对 `prop_A` 跑失败严苛检查与非布尔预览后关闭删除 | `evalInOverlay` 纯函数零跨调用残留，正式委托摘要前后一致，`prop_A` **100% 正常晋升零误拦** |
+| **`R5_4` 多候选未决数组防越权晋升** | `task` 根目标停在产出 `[propA, propB]` 的筛选槽位尚未经挑选与 `adopt_proposal` 授权时，尝试晋升任一候选 | 未获采纳授权的多候选数组均以 `uncommissioned_adoption` 拒收；接入 `human_pick -> adopt_proposal` 拍板后所选候选正常晋升，落选项报 `unselected_proposal` |
+| **`R5_5` 进程崩溃与 SQLite WAL 冷启动直接晋升恢复** | 模型筛选与人工拍板落盘后关库冷重启新内核实例，不重跑前置步骤直接调 `promoteProposal(chosen, { rootId, epoch })`（含崩溃前已降板对照） | 冷重启 **`0 次`**模型重调直接完成当刻重验：合规候选正常晋升，崩溃前隔板已降高的失格候选照常以 `cas_slot_conflict` 拦截 |
+| **`R5_6` 单算子混合 `evalInOverlay + lookupResolution` 防短路** | 自定义单算子先调 `lookupResolution` 企图短路跳过 `evalInOverlay`（并尝试伪造 `subReqs.inputDigest`），在 `1.60 m` 拍板后降板至 `1.32 m` 晋升 | 已执行 `evalInOverlay` 轨迹摘要强制拼入有效 `inputDigest`，前置短路命中 **`0 次`**，降板后旧决议自动失效并以 `cas_slot_conflict` 拦死 |
+| **`R5_7` 本人 `actor: "human"` 直接采纳与撤回 `CAS` 边界** | 全库零活跃 `task` 根时执行本人直接采纳与本地撤回，并测 `view / watch` 上下文禁令及并发写/读槽位修改 | `view / watch` 下本人直写亦被 `blocked_non_task_root` 拦截；无冲突槽位与 `local_only` 本人补丁正常合入，过期 `readSet` 被 `cas_slot_conflict` 拦截 |
+| **`R5_8` 并发双活跃委托交叉互换 `rootId` 与独立 `CAS`** | 双活跃委托 `tA / tB` 各自经 `adopt_proposal` 选定不同候选，交叉互换 `rootId` 或篡改 `readSet` 晋升，再按各自授权并发提交 | 交叉互换 `rootId` 与篡改 `readSet` 100% 报 `unselected_proposal`；正交单元按各自 `(rootId, epoch)` 并发合入并完结各自委托，同槽冲突委托被 `cas_slot_conflict` 拦截 |
+| **`R6_1` 在途 `val` 规则阈值锁定与双委托对照** | `t1` 锁 `maxAllowedRatio = val(0)`、`part = 1.32 m` 不变，等待期人改 `maxAllowedRatio = val(0.5)` 后返回 `30%` 露边 A 与 `0%` 露边 B，再新开 `t2` | `t1` 在 `evalInOverlay` 坚守 `0` 筛除 A、选出并成功晋升 **B**（零 `chk_shared` 假 `CAS` 冲突）；新开 `t2` 按 `0.5` 选出并晋升 **A** |
+| **`R6_2` 在途放宽规则与现场降隔板正交并发** | `t1` 启动于 `maxAllowedRatio = 0`、`part = 1.60 m` 选定 A 后，人同时放宽规则至 `0.5` 且降现场隔板至 `1.32 m` | `t1` 经 `livePtr` 读 `1.32 m` 且坚守原阈值 `0`，以 `part:box` 单槽 `cas_slot_conflict` 拦死 A，重选 B 正常晋升 |
+| **`R6_3` 恶意候选篡改或删除 `val` 规则阈值自判拦截** | 非人工候选夹带 `chk_shared: { maxAllowedRatio: val(0.99) }`、置空该槽或 `chk_shared: null` 企图自判过关并直调晋升 | `pinnedOverlay` 完全无视补丁筛除全部恶意候选，受托 `promoteProposal`（含模型未决期）100% 报 `forbidden_rule_mutation`（本人直改照常放行） |
+| **`R6_4` 同一单元跨委托双重身份同构与记忆化隔离** | 同一桌面标准色卡 `color_card(hue, tol)` 在委托 A 经普通 `$ref` 作锁定标准、在委托 B 经 `livePtr` 作待调材料（并测 `pinnedRev === curRev` 同槽双模访问） | 同槽 `pinnedOverlay / liveOverlay` 零记忆化撞键；中途改色卡对委托 A 零干扰正常晋升，对委托 B 精确触发 `color_card:hue` `CAS` 拦截 |
+| **`R6_5` 含 `filter` 的 `@atRev` 历史定格恒定与内嵌防伪造** | `rev=2` 对含 `filter` 与内嵌 `@atRev=1` 基线检查的槽位拍 `@atRev=2` 定格，随后降隔板、改规则至 `-1`、推进新纪元并关库冷重启 | 现态变为 `all_filtered` 后，`view` 与新纪元 `task` 读取 `@atRev=2` 仍逐字节复现 `rev=2` 原结果，且内嵌 `@atRev=1` 防基线伪造 100% 有效 |
+| **`R6_6` 多层嵌套共享规则链与冷启动恢复一致性** | 4 跳共享规则链末端连 `val` 阈值、材料经 2 跳 `livePtr -> ref` 接入，落盘选定后全链改规则（及对照降隔板）并关库冷重启直调晋升 | 冷启动 **`0 次`**模型重调，深层 `val` 阈值篡改报 `forbidden_rule_mutation`；仅改规则正常晋升，同时降隔板精确报 `part:box` `CAS` 拦截 |
+| **`J5_01`～`J5_12` 第五轮独立黑盒对抗（含第 4 领域电路热功耗）** | 覆盖五拓扑共享材料改料、3 跳间接 `ref` 改绑、失败检查兜底绕过、同单元跨槽位 `SlotHandle` 盗用、崩溃清扫联动及 PCB 电路热安全离线完赛 | 12 组独立黑盒探针全绿：PCB 第 4 领域 `0` 模型调用筛出合规散热方案，同单元跨槽句柄盗用与兜底绕过 100% 拦截 |
+| **`J6_01`～`J6_07` 四根共指、双层高阶 `lazy`、复合 `@atRev` 与第 5 领域机械臂** | `t1/t2/view/watch` 四根共指同一检查 `J`；双层高阶 `lazy` 嵌套 `val` 保护；含多轮澄清与回执的复合 `@atRev` 冷重启；机械臂 300 帧逆运动学与力矩离线完赛；全仓链接/SVG 纯度/LOC 静态审计 | 四根共指零缓存互踩与零假 `CAS`；复合 `@atRev` 跨重启逐字节恒定；机械臂第 5 领域 300 帧 `0` 落盘逆解与 `0` 模型完赛；全仓 97 处链接行号与 `< 800 LOC` 全绿 |
+| **`J6_08`～`J6_10` `Overlay.units` 字典键与 `Unit.id` 恒等防劫持与持久化** | 非人工提案夹带 `zzz_*: { id: 'chk_shared' \| 'priv_vault' \| 't_victim' }` 企图在冷重启后劫持锁定 `val` 规则、降级 `local_only` 或抹除活跃 `task` 根；按契约省略可选 `UnitPatch.id` 新建单元并测 `discover / cloneRecipe` 与冷重启 | 异名伪造 `UnitPatch.id` 在 `resolveModel / evalInOverlay / promoteProposal` 全入口以 `invalid_proposal` 拒收，冷重启后规则、`local_only` 与活跃根 100% 完好；省略 `id` 新建单元强制盖戳字典键，发现、克隆与冷重启恢复 100% 完整 |
+| **`J6_11`～`J6_12` 跨修订分槽 `Proposal` 零撕裂预览与 `Scratch` 根隔离** | `view` 根直接预览 `baseRev < headRev` 且同单元分槽无冲突的合法 `Proposal`（旧槽引用目标已在 `headRev` 删除）；`stabilize(scratch)` 在未松手拖拽期同时存在 `view`、`@pinnedRev` `task` 与 `watch` 根 | `view` 预览统一按 `Base@head ⊕ Proposal` 合成，零半旧半新 `missing_slot` 撕裂读且与采纳后状态一致；`stabilize(scratch)` 仅驱动 `view` 根（`0.3`），在途 `@pinnedRev` 任务恒为 `0` 且 `watch` 根未松手零误报警 |
+| **`J7_01`～`J7_12` 同单元分槽锁/活材料、音频母带第 6 领域与全仓审计** | 同单元双槽同时作 `@pinnedRev` 锁定阈值与 `livePtr` 待调材料；`lazyPtr` 混合闭包污点阻断；3 级推子 600 帧逆解与 5 路回滚；4 跳回执失效与冷扫；音频母带 LUFS/真峰值离线完赛与摘要往返同构 | 12 组黑盒探针全绿：同单元规则槽防篡改同时活材料槽正常晋升并完结委托，音频母带第 6 领域 `0` 模型完赛，全仓链接与 `< 800 LOC` 全绿 |
+| **`R8_1`～`R8_2` 双活跃同纪元共享方法独立决定 vs 联合/跨委托共享决定** | `task_a (epoch=1)` 与 `task_b (epoch=1)` 共指同一 `human_pick`、多轮澄清 `model_step` 与 `external_step` 走异向选择并冷重启；对照单次联合委托菱形共指及跨委托引用 `'val'` / `@atRev` 快照 | 双独立委托同 `epoch=1` 共用方法单元各自保持 `Plan_A / Plan_B`、异向澄清与独立回执，冷重启零串答；联合委托只问 **1 次**，跨委托快照 `view / task` 逐字节一致 |
+| **`R8_3`～`R8_5` 纯筛选剩单项零采用权、跳挑选直连拦截与 `adopt_proposal` 热插拔** | `S -> filter` 合格项从 2 个缩为 1 个 `[B]`；跳过挑选直连 `S -> filter -> adopt_proposal`；`S -> filter -> pick_first / human_pick` 原位插拔 `adopt_proposal` | 纯筛选剩 `[B]` 仍为数组且右环 `0` 写入、强晋升 100% 报 `uncommissioned_adoption`；直连 `adopt_proposal` 报 `unpicked_proposal_list`；未插 `adopt_proposal` 停在裸 `B` 供 `view` 预览，插上后单事务落盘并置 `active: false` |
+| **`R8_6`～`R8_8` 纯确定性零 `pending` 右环自动采纳、先挑后查形状保持与崩溃防偷渡** | 硬禁模型跑 `枚举 -> filter -> pick_first -> adopt_proposal` 连续两轮 `stepHost()`；先挑后查 `S -> pick_first / human_pick -> filter -> adopt_proposal`；决议落盘后崩溃冷重启并测双 `adopt_proposal` 跨根偷渡 | 纯确定性右环一步完成筛选、挑选、`CAS` 落盘与停用完结，次轮 **`0 次`**重复提交；先挑后查首项违规停于 `all_filtered` 绝不换次项、合规单 `Proposal` 直通采纳；冷重启 **`0 次`**重调自动完结且跨根偷渡 100% 报 `unselected_proposal` |
+| **`J8_01`～`J8_12` 不可伪造采纳能力、`:`/`|` 无碰撞元组键、`'unknown'` 人工复核闭环与第 7 扩展领域桥梁桁架** | 未接 `adopt_proposal` 下模型与静态 `val` 伪造采纳信封及 `verdict: true` 绕过 `filter`；`"t"` vs `"t:1"` 含 `:` / `|` ID 主键、`@atRev` 快照、缓存与 `"room1:part"` 现场 `CAS`；多委托位置参数 `resolveHuman` 歧义与 `@pinnedRev` 下 `'val'` 快照；`'unknown'` 检查人工确认双拓扑落盘；并发 `stepHost` 同槽冲突态同步；桥梁桁架 600 帧逆解与离线完赛 | 12 组终审黑盒探针全绿：伪造信封与 `filter` 包装绕过 100% 拦截；含 `:` / `|` ID 零撞键零串味且现场 `CAS` 精确拦截；位置参数多委托报 `ambiguous_task_root`；`'unknown'` 人工复核保持 `Proposal[]` 形状并合法落盘；桥梁桁架 600 帧 `< 15 ms`、`0` 模型完赛，全仓 97 处链接与 `771 LOC` 全绿 |
 
 ### 3.1 人机双向零菜单发现：8 条匿名定义淘汰矩阵（套件 `c`）
 
@@ -189,8 +222,8 @@ TowardYou 需要在同一套系统里同时解开四组彼此牵制的约束：�
 
 1. **无隐藏主循环与跨领域同构可重组**：默认搭档拆根即静默，硬禁用模型后仅靠重连本地算子即可完赛；同一微内核零代码改动同时支撑三维遮挡求交、二维文稿核验与音频等跨领域契约发现。
 2. **局部隔离与多通道早停截断**：依靠 `OCap` 显式 `$ref` 切片、不可伪造 `SlotHandle` 与按版本通道隔离的值摘要早停，无关陈设对提示词增量恒为 `+0 B`，现态与 `@atRev` 同屏对照及中间值未变时下游重算恒为 `0`。
-3. **克隆语义与受控决定完整性**：`cloneRecipe` 完整重映射内部槽位、子单元 `root.target` 与高阶 `lazy` 引用、保留未走分支、精确区分共用与分选拓扑并拦截漏绑回读；人工决定在门禁入口核验主体与活跃 `task` 根后严格单次有效写入，防未委派占键锁死、防模型制表偷换且跨重启零脑裂。
-4. **并发、披露边界、多轮澄清与崩溃回执安全性**：在途 `@pinnedRev` 跨空间树共享规则保护与 `evalInOverlay` 防候选覆写或删除规则自判、现场改料逐槽 `readAtRev` 与 `baseRev` 合法区间全单元 `CAS`、`Gate` 全入口活跃 `task` 根 `root.target` 无冲突可达待决复核、`local_only` 跨版本传递闭包外发污点阻断、同槽位 `subKey` 多轮澄清、能力化回执反向失效通知、启动 `in_flight -> unknown` 清扫及新纪元 `epoch` 受控恢复均已闭环。
+3. **克隆语义、决定权归属与受控采纳完整性**：`cloneRecipe` 完整重映射内部槽位、子单元 `root.target` 与高阶 `lazy` 引用、保留未走分支、精确区分共用与分选拓扑并拦截漏绑回读；`resolutions / receipts` 按 `(rootId, epoch)` 隔离共享方法单元上的独立委托决定且单次防占键锁死；`filter`（候选列表/形状保持）、`pick_first / human_pick`（单项推荐预览）与 `adopt_proposal`（显式受托采用并同事务置 `active: false` 完结）三层严格分离，跨重启零脑裂。
+4. **并发、披露边界、多轮澄清与崩溃回执安全性**：统一四态版本解析代数下的在途 `@pinnedRev` 跨空间树共享规则（含 `val` 规则阈值与代偿参数）锁定、含 `filter` 的 `@atRev` 定格视界钳位与纯函数 `evalInOverlay` 防候选删改规则自判（零跨根试探污染、零冷重启校验状态丢失）、`Gate` 五入口对称绑定活跃 `task(rootId, epoch)` 实时重求与共用材料分步改料全单元 `CAS`、`local_only` 跨版本传递闭包外发污点阻断、同槽位 `subKey` 多轮澄清、能力化回执反向失效通知、启动 `in_flight -> unknown` 清扫及新纪元 `epoch` 受控恢复均已闭环。
 
 ### 仍待真实用户、在线模型与目标设备检验的推翻判据
 
