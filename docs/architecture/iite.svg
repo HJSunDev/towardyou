@@ -1,0 +1,533 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1080" viewBox="0 0 1760 1080" role="img" aria-labelledby="iite-title iite-desc">
+  <title id="iite-title">TowardYou · IITE 全局架构（Interaction Is the Engine · 交互即引擎）</title>
+  <desc id="iite-desc">基于 Unit、Overlay、Operator、Gate 四大最小正交原语的全局系统架构图：空间万物与搭档自主工作流同构为 Unit；上环 60fps 内存试探零模型直驱，右环经 Gate 门禁受控异步演进，一切输出写回同构单元与叠层直接成为下一次输入。</desc>
+
+  <defs>
+    <!-- Subtle engineering dot grid -->
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.85" fill="#E2E8F0"/>
+    </pattern>
+
+    <!-- Crisp subtle card elevation -->
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.045"/>
+    </filter>
+
+    <!-- Precision arrowheads -->
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-stone" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#57534E"/>
+    </marker>
+
+    <!-- Clip path for dark header -->
+    <clipPath id="pedestal-clip">
+      <rect x="448" y="468" width="728" height="468" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1760" height="1080" fill="#FAFAFA"/>
+  <rect x="0" y="0" width="1760" height="1080" fill="url(#dot-grid)"/>
+
+  <!-- Global Font Group -->
+  <g font-family="'Segoe UI', -apple-system, 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif">
+
+    <!-- =================================================================== -->
+    <!-- TOP BAR: Global Architecture Header & Four Orthogonal Primitives    -->
+    <!-- =================================================================== -->
+    <g id="top-header">
+      <rect x="28" y="18" width="268" height="22" rx="11" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.3"/>
+      <text x="162" y="33" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.7" fill="#BE123C">SYSTEM ARCHITECTURE · TOWARDYOU (IITE)</text>
+
+      <text x="28" y="65" font-size="23" font-weight="800" fill="#0F172A">TowardYou · IITE 全局架构<tspan dx="10" font-size="15" font-weight="600" fill="#334155">(Interaction Is the Engine · 交互即引擎)</tspan></text>
+
+      <text x="28" y="88" font-size="12.2" font-weight="500" fill="#475569">空间万物与搭档工作流同构为 Unit；上环 60fps 内存零模型直驱，右环经 Gate 受控异步演进，一切输出写回空间直接成为下一次输入</text>
+
+      <!-- Top-right Structural Criteria Strip -->
+      <rect x="1124" y="18" width="608" height="24" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="1428" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A">核心判据：零隐藏主循环  ·  撤下活跃根即 0 算力静默  ·  停用模型换确定性算子可离线完赛</text>
+
+      <!-- Top-right 4 Orthogonal Primitives Legend -->
+      <g transform="translate(1124, 50)">
+        <rect x="0" y="0" width="144" height="28" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+        <rect x="7" y="6" width="38" height="16" rx="3.5" fill="#0F172A"/>
+        <text x="26" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">UNIT</text>
+        <text x="51" y="18" font-size="11.2" font-weight="700" fill="#0F172A">单元 · 同构对象</text>
+
+        <rect x="150" y="0" width="149" height="28" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+        <rect x="157" y="6" width="52" height="16" rx="3.5" fill="#0284C7"/>
+        <text x="183" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">OVERLAY</text>
+        <text x="215" y="18" font-size="11.2" font-weight="700" fill="#0369A1">叠层 · Base⊕Δ</text>
+
+        <rect x="305" y="0" width="153" height="28" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+        <rect x="312" y="6" width="58" height="16" rx="3.5" fill="#2563EB"/>
+        <text x="341" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">OPERATOR</text>
+        <text x="376" y="18" font-size="11.2" font-weight="700" fill="#1D4ED8">算子 · get/put</text>
+
+        <rect x="464" y="0" width="144" height="28" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.4"/>
+        <rect x="471" y="6" width="38" height="16" rx="3.5" fill="#DC2626"/>
+        <text x="490" y="17.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">GATE</text>
+        <text x="515" y="18" font-size="11.2" font-weight="700" fill="#B91C1C">门禁 · 决议账本</text>
+      </g>
+
+      <line x1="28" y1="98" x2="1732" y2="98" stroke="#E2E8F0" stroke-width="1.2"/>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ZONE 1A (TOP-LEFT): 多态无状态视图端 (Pure Stateless Viewports)       -->
+    <!-- =================================================================== -->
+    <g id="zone-left-viewports">
+      <rect x="28" y="118" width="288" height="504" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.7"/>
+      <rect x="44" y="107" width="138" height="22" rx="11" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3"/>
+      <text x="113" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">多态无状态视图端</text>
+
+      <text x="44" y="147" font-size="13.5" font-weight="700" fill="#0F172A">无权威状态 · 关窗不停工</text>
+      <text x="44" y="166" font-size="11.2" font-weight="500" fill="#64748B">挂载于活跃 view 根的无状态投影与输入映射</text>
+      <line x1="44" y1="178" x2="300" y2="178" stroke="#E2E8F0" stroke-width="1.2"/>
+
+      <!-- 3D Viewport Card -->
+      <g filter="url(#card-shadow)">
+        <rect x="44" y="190" width="256" height="126" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      </g>
+      <rect x="56" y="203" width="34" height="20" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.1"/>
+      <text x="73" y="217" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">3D</text>
+      <text x="98" y="218" font-size="13.8" font-weight="700" fill="#0F172A">三维空间视口</text>
+      <line x1="56" y1="231" x2="288" y2="231" stroke="#F1F5F9" stroke-width="1.2"/>
+      <text x="56" y="254" font-size="11.6" fill="#334155">· 走进现场与机构内部，连续试摆直驱</text>
+      <text x="56" y="277" font-size="11.6" fill="#334155">· 原生呈现视线遮挡、运动耦合与共指</text>
+      <text x="56" y="301" font-size="10.8" font-weight="500" fill="#64748B">角色朝向与等待姿态由 Outcome 本地派生</text>
+
+      <!-- 2D Canvas Card -->
+      <g filter="url(#card-shadow)">
+        <rect x="44" y="330" width="256" height="126" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      </g>
+      <rect x="56" y="343" width="34" height="20" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.1"/>
+      <text x="73" y="357" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">2D</text>
+      <text x="98" y="358" font-size="13.8" font-weight="700" fill="#0F172A">二维精读画布</text>
+      <line x1="56" y1="371" x2="288" y2="371" stroke="#F1F5F9" stroke-width="1.2"/>
+      <text x="56" y="394" font-size="11.6" fill="#334155">· 长文正对展开、跨版比对与表格精修</text>
+      <text x="56" y="417" font-size="11.6" fill="#334155">· 展开复合 Unit 插孔，检视重连 $ref</text>
+      <text x="56" y="441" font-size="10.8" font-weight="500" fill="#64748B">与 3D 视口同源投影同一权威 Unit 图</text>
+
+      <!-- XR Viewport Card -->
+      <g filter="url(#card-shadow)">
+        <rect x="44" y="470" width="256" height="136" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      </g>
+      <rect x="56" y="483" width="34" height="20" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.1"/>
+      <text x="73" y="497" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">XR</text>
+      <text x="98" y="498" font-size="13.8" font-weight="700" fill="#0F172A">空间计算与多端扩展</text>
+      <line x1="56" y1="511" x2="288" y2="511" stroke="#F1F5F9" stroke-width="1.2"/>
+      <text x="56" y="534" font-size="11.6" fill="#334155">· 演进头显手势仅增挂无状态投影算子</text>
+      <text x="56" y="557" font-size="11.6" fill="#334155">· 已有空间、作品与工作流零重写延续</text>
+      <text x="56" y="584" font-size="10.8" font-weight="500" fill="#64748B">缺专用设备时按契约降级显式数值输入</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ZONE 1B (BOTTOM-LEFT): 双向闭环契约说明区 · 输出即输入与原位重组       -->
+    <!-- =================================================================== -->
+    <g id="zone-left-closed-loop">
+      <rect x="28" y="656" width="288" height="280" rx="14" fill="#F5F8FF" stroke="#3B82F6" stroke-width="1.7" stroke-dasharray="6 4"/>
+      <rect x="44" y="645" width="224" height="22" rx="11" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="156" y="660" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1D4ED8">LOOP · 输出即输入与原位重组契约</text>
+
+      <rect x="42" y="676" width="260" height="54" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+      <text x="52" y="695" font-size="11.1" font-weight="700" fill="#1E3A8A">同源闭环：[6] 写回 -&gt; [4] -&gt; [2] view 根投影</text>
+      <text x="52" y="716" font-size="10.6" font-weight="600" fill="#1D4ED8">-&gt; 下一帧直接走入拨动 [1] 或重组落盘 [3]</text>
+
+      <rect x="42" y="738" width="260" height="58" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="54" y="758" font-size="11.6" font-weight="700" fill="#0F172A">输出即下一帧可操作输入（零旁路）</text>
+      <text x="54" y="779" font-size="10.8" fill="#334155">写回同构 Unit / Proposal，全经 Operator.get 投回</text>
+
+      <rect x="42" y="804" width="260" height="58" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="54" y="824" font-size="11.6" font-weight="700" fill="#0F172A">重组空间对象即改真实引擎</text>
+      <text x="54" y="845" font-size="10.8" fill="#334155">经 [3] 重连 $ref · 装卸代偿，免改代码加菜单</text>
+
+      <rect x="42" y="870" width="260" height="54" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="54" y="889" font-size="11.6" font-weight="700" fill="#0F172A">复用语义三分（零轨迹猜测）</text>
+      <text x="54" y="909" font-size="10.8" fill="#334155">共享 $ref · cloneRecipe 保分支 · atRev 只读定格</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ZONE 2 (CENTER-TOP): 零模型 60fps 确定性热回路 (x=448..1176)         -->
+    <!-- =================================================================== -->
+    <g id="zone-center-top-hotloop">
+      <rect x="448" y="118" width="728" height="296" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.9"/>
+      <rect x="466" y="107" width="198" height="22" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="565" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">零模型 60fps 确定性热回路</text>
+
+      <rect x="922" y="129" width="236" height="24" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.3"/>
+      <text x="1040" y="145" text-anchor="middle" font-size="11.1" font-weight="700" fill="#1D4ED8">&lt; 16.7ms / 帧 · 0 LLM · 0 Disk I/O</text>
+
+      <text x="466" y="146" font-size="12.4" font-weight="700" fill="#1E3A8A">瞬时内存试探与按需纯派生（空间连续交互与搭档工作流共用同一求值引擎）</text>
+
+      <!-- Sub-module Left: Scratch + Operator.put -->
+      <g filter="url(#card-shadow)">
+        <rect x="466" y="162" width="280" height="236" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4"/>
+      </g>
+      <rect x="478" y="175" width="62" height="20" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.1"/>
+      <text x="509" y="189" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369A1">SCRATCH</text>
+      <text x="548" y="190" font-size="13.2" font-weight="700" fill="#0F172A">内存试探叠层 (Base@head ⊕ Δ)</text>
+      <line x1="478" y1="203" x2="734" y2="203" stroke="#E2E8F0" stroke-width="1.1"/>
+
+      <rect x="478" y="213" width="256" height="82" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
+      <text x="490" y="234" font-size="11.8" font-weight="700" fill="#1E40AF">纯内存写时复制 · 零持久副作用</text>
+      <text x="490" y="256" font-size="11.2" fill="#334155">· 连续试摆仅覆写内存稀疏槽位补丁 Δ</text>
+      <text x="490" y="277" font-size="11.2" fill="#334155">· 取消 O(1) 丢弃；确认则合并单事务落盘</text>
+
+      <rect x="478" y="303" width="256" height="83" rx="7" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.1"/>
+      <text x="490" y="324" font-size="11.8" font-weight="700" fill="#0369A1">受限可逆直驱 Operator.put</text>
+      <text x="490" y="346" font-size="11.2" fill="#334155">· 仅可逆几何/位姿/运动学反写上游槽位</text>
+      <text x="490" y="367" font-size="11.2" fill="#334155">· 不可逆与 @atRev 禁反写，仅指回 provenance</text>
+
+      <!-- Internal Flow: Scratch -> Operator.get -->
+      <line x1="746" y1="280" x2="792" y2="280" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+      <text x="770" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">合成</text>
+      <text x="770" y="298" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3B82F6">Base⊕Δ</text>
+
+      <!-- Sub-module Right: Operator.get Engine -->
+      <g filter="url(#card-shadow)">
+        <rect x="796" y="162" width="362" height="236" rx="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.4"/>
+      </g>
+      <rect x="810" y="175" width="70" height="20" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.1"/>
+      <text x="845" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">OPERATOR</text>
+      <text x="888" y="190" font-size="13.5" font-weight="700" fill="#0F172A">Operator.get 按需增量求值引擎</text>
+      <line x1="810" y1="203" x2="1144" y2="203" stroke="#E2E8F0" stroke-width="1.1"/>
+
+      <rect x="810" y="213" width="334" height="92" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.1"/>
+      <text x="822" y="233" font-size="11.8" font-weight="700" fill="#1E3A8A">三态活跃根按需拉取 (view | task | watch)</text>
+      <text x="822" y="254" font-size="11.1" fill="#334155">· view 驱动视口(关窗停绘) · task 锁 @pinnedRev 携 epoch</text>
+      <text x="822" y="274" font-size="11.1" fill="#334155">· watch 随 head 只读提示(禁调模型/外发，修复自消)</text>
+      <text x="822" y="294" font-size="11.1" font-weight="700" fill="#1D4ED8">· OCap 定界：仅读显式 $ref (含 lazy 句柄)，无根 = 0 算力</text>
+
+      <rect x="810" y="313" width="163" height="73" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
+      <text x="822" y="334" font-size="11.8" font-weight="700" fill="#0F172A">值摘要早停 Cutoff</text>
+      <text x="822" y="355" font-size="11" fill="#475569">按直接依赖 digest 判脏</text>
+      <text x="822" y="374" font-size="11" font-weight="600" fill="#1E40AF">中间值未变即截断下游</text>
+
+      <rect x="981" y="313" width="163" height="73" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
+      <text x="993" y="334" font-size="11.8" font-weight="700" fill="#0F172A">并发等待与冲突即报</text>
+      <text x="993" y="355" font-size="11" fill="#475569">ready | pending | conflict</text>
+      <text x="993" y="374" font-size="11" font-weight="600" fill="#1E40AF">多路并发等待 · 冲突即报</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ZONE 3 (CENTER-BOTTOM): 唯一权威状态库 (x=448..1176)                 -->
+    <!-- =================================================================== -->
+    <g id="zone-center-bottom-authority">
+      <g filter="url(#card-shadow)">
+        <rect x="448" y="468" width="728" height="468" rx="14" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.4"/>
+      </g>
+      <g clip-path="url(#pedestal-clip)">
+        <rect x="448" y="468" width="728" height="44" fill="#0F172A"/>
+      </g>
+      <rect x="453" y="514" width="718" height="417" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+
+      <rect x="462" y="479" width="150" height="22" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.1"/>
+      <text x="537" y="494" text-anchor="middle" font-size="9.6" font-weight="700" letter-spacing="0.3" fill="#38BDF8">SINGLE SOURCE OF TRUTH</text>
+      <text x="622" y="495" font-size="13.8" font-weight="700" fill="#FFFFFF">唯一权威状态库（SQLite WAL + CAS 仓）</text>
+      <rect x="902" y="479" width="260" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+      <text x="1032" y="494" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E0F2FE">meta 表 (rev 单调递增) · 共 5 张 SQLite 物理表</text>
+
+      <!-- Block 3A: unit_versions Isomorphic Table -->
+      <rect x="466" y="522" width="692" height="230" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+      <rect x="480" y="532" width="48" height="20" rx="5" fill="#0F172A"/>
+      <text x="504" y="546" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">UNIT</text>
+      <text x="536" y="547" font-size="13.3" font-weight="700" fill="#0F172A">同构单元物理表 unit_versions<tspan dx="10" font-size="11.2" font-weight="500" fill="#475569">万物同一结构：{ id, parentId, slots(val | $ref[lazy] | expr), contract, root }</tspan></text>
+      <line x1="480" y1="559" x2="1144" y2="559" stroke="#E2E8F0" stroke-width="1.1"/>
+
+      <!-- 2x2 Isomorphic Unit Cards -->
+      <rect x="480" y="568" width="326" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="492" y="588" font-size="12.5" font-weight="700" fill="#0F172A">个人陈设 Unit</text>
+      <rect x="692" y="574" width="104" height="19" rx="4" fill="#E2E8F0"/>
+      <text x="744" y="587" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">0 算力 / 0 Token</text>
+      <text x="492" y="610" font-size="11.3" fill="#334155">· 无活跃根引用时零求值，对模型上下文恒 +0 B</text>
+      <text x="492" y="631" font-size="11.3" fill="#475569">· 存轻量位姿与 $blob 引用，被 $ref 引用即成材料</text>
+
+      <rect x="818" y="568" width="326" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="830" y="588" font-size="12.5" font-weight="700" fill="#0F172A">工作材料与活态机构 Unit</text>
+      <rect x="1030" y="574" width="104" height="19" rx="4" fill="#E2E8F0"/>
+      <text x="1082" y="587" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">同 UnitId 延续</text>
+      <text x="830" y="610" font-size="11.3" fill="#334155">· 业务材料与可动耦合机构共用同一对象结构</text>
+      <text x="830" y="631" font-size="11.3" fill="#475569">· 同一持久 UnitId 跨陈列、试探与正式交付延续</text>
+
+      <rect x="480" y="660" width="326" height="82" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="492" y="680" font-size="12.5" font-weight="700" fill="#0F172A">自创表达与模型代偿 Unit</text>
+      <rect x="700" y="666" width="96" height="19" rx="4" fill="#E0F2FE"/>
+      <text x="748" y="679" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369A1">零菜单双向发现</text>
+      <text x="492" y="702" font-size="11.3" fill="#334155">· 声明 contract (accepts / produces / effect / disclose)</text>
+      <text x="492" y="723" font-size="11.3" fill="#475569">· 人机按契约双向选用；模型进化后代偿可独立拆下</text>
+
+      <rect x="818" y="660" width="326" height="82" rx="8" fill="#EEF2FF" stroke="#2563EB" stroke-width="1.6"/>
+      <text x="830" y="680" font-size="12.5" font-weight="800" fill="#1E3A8A">搭档自主工作流复合 Unit</text>
+      <rect x="1026" y="666" width="108" height="19" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="0.9"/>
+      <text x="1080" y="679" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">无特权公开自举</text>
+      <text x="830" y="702" font-size="11.3" fill="#1E293B">· parentId 可走入内部层级，$ref 连线直接支配推进</text>
+      <text x="830" y="723" font-size="11.3" font-weight="700" fill="#1E40AF">· 撤根即静默；换确定性算子停用模型可离线完赛</text>
+
+      <!-- Block 3B: Overlay 4-State Synthetic View -->
+      <rect x="466" y="760" width="692" height="86" rx="10" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.3" stroke-dasharray="5 3"/>
+      <rect x="480" y="770" width="66" height="19" rx="4.5" fill="#0284C7"/>
+      <text x="513" y="783.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">OVERLAY</text>
+      <text x="554" y="784" font-size="12.5" font-weight="700" fill="#0F172A">四态稀疏补丁合成视图 (Base@rev ⊕ Δ · 非独立物理表)<tspan dx="8" font-size="10.9" font-weight="500" fill="#475569">同一代数隔离试探、候选与版本锁</tspan></text>
+
+      <rect x="480" y="796" width="158" height="40" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="490" y="813" font-size="11.2" font-weight="700" fill="#0F172A">Committed (@head)</text>
+      <text x="490" y="829" font-size="10.4" fill="#475569">单调推进唯一权威基线</text>
+
+      <rect x="648" y="796" width="158" height="40" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+      <text x="656" y="813" font-size="11.2" font-weight="700" fill="#1D4ED8">Proposal (Base⊕Δ)</text>
+      <text x="656" y="829" font-size="10.1" fill="#1E40AF">随 resolutions 表留存·零污染</text>
+
+      <rect x="816" y="796" width="158" height="40" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.1"/>
+      <text x="826" y="813" font-size="11.2" font-weight="700" fill="#92400E">@pinnedRev 在途锁</text>
+      <text x="826" y="829" font-size="10.4" fill="#B45309">锁在途规则与共享代偿图</text>
+
+      <rect x="984" y="796" width="160" height="40" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.1"/>
+      <text x="994" y="813" font-size="11.2" font-weight="700" fill="#166534">@snapshotRev 只读定格</text>
+      <text x="994" y="829" font-size="10.4" fill="#15803D">SlotPtr.atRev 零拷贝对照</text>
+
+      <!-- Block 3C: CAS Blobs + Resolutions + Receipts Physical Tables -->
+      <rect x="466" y="854" width="692" height="68" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+
+      <rect x="476" y="863" width="212" height="50" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="487" y="882" font-size="11.6" font-weight="700" fill="#0F172A">blobs 物理表 (SHA-256 寻址)</text>
+      <text x="487" y="902" font-size="10.5" fill="#475569">不可变原件去重，同素材多摆 +0 B</text>
+
+      <rect x="696" y="863" width="224" height="50" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="707" y="882" font-size="11.6" font-weight="700" fill="#0F172A">resolutions 物理表 (决议缓存)</text>
+      <text x="707" y="902" font-size="10.3" fill="#475569">callKey 含 epoch · 存候选 Proposal</text>
+
+      <rect x="928" y="863" width="220" height="50" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="939" y="882" font-size="11.6" font-weight="700" fill="#0F172A">receipts 物理表 (三态回执账本)</text>
+      <text x="939" y="902" font-size="10.3" fill="#475569">intentKey 含 epoch · 崩溃转 unknown</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ZONE 4 (RIGHT): 受控效应门禁区 Gate (x=1308..1732)                    -->
+    <!-- =================================================================== -->
+    <g id="zone-right-gate">
+      <rect x="1308" y="118" width="424" height="818" rx="14" fill="#FFF5F5" stroke="#DC2626" stroke-width="2" stroke-dasharray="7 5"/>
+
+      <rect x="1314" y="107" width="174" height="22" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+      <text x="1401" y="122" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B91C1C">受控效应门禁 · Gate 硬隔离</text>
+
+      <rect x="1494" y="107" width="230" height="22" rx="11" fill="#DC2626"/>
+      <text x="1609" y="121.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">严禁模型与外部效应绕过门禁直写权威库</text>
+
+      <!-- Top Gate Card: Outbound Intercept, Epoch Idempotency & OCap Dispatch -->
+      <g filter="url(#card-shadow)">
+        <rect x="1322" y="140" width="394" height="162" rx="10" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.6"/>
+      </g>
+      <rect x="1336" y="153" width="96" height="20" rx="5" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.1"/>
+      <text x="1384" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">GATE · DISPATCH</text>
+      <text x="1440" y="168" font-size="13.5" font-weight="700" fill="#7F1D1D">出站拦截与纪元幂等关卡</text>
+      <line x1="1336" y1="181" x2="1702" y2="181" stroke="#FECACA" stroke-width="1.1"/>
+
+      <text x="1336" y="203" font-size="11.1" fill="#334155">· 边界隔离：拦截一切 Scratch / Proposal 与 view / watch 副作用</text>
+      <text x="1336" y="226" font-size="11" fill="#334155">· 纪元幂等：epoch 绑 callKey / intentKey，崩溃 0 重调，新委托 epoch+1</text>
+      <text x="1336" y="249" font-size="11.1" fill="#334155">· 最小披露：按 contract 裁剪显式 $ref 切片后分流三类通道</text>
+      <rect x="1336" y="266" width="366" height="24" rx="5" fill="#FEF2F2"/>
+      <text x="1519" y="282" text-anchor="middle" font-size="10.8" font-weight="700" fill="#B91C1C">纯求值图跨越非确定性推理与外部不可逆动作的唯一窄口</text>
+
+      <!-- Left Dispatch Spine (Top Gate -> 3 Controlled Channels) -->
+      <path d="M 1332 302 L 1332 653 Q 1332 659 1338 659 L 1350 659" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <line x1="1332" y1="385" x2="1350" y2="385" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <line x1="1332" y1="522" x2="1350" y2="522" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <circle cx="1332" cy="385" r="2.6" fill="#DC2626"/>
+      <circle cx="1332" cy="522" r="2.6" fill="#DC2626"/>
+
+      <!-- Channel 1: Restricted Model Inference -->
+      <g filter="url(#card-shadow)">
+        <rect x="1352" y="324" width="338" height="122" rx="9" fill="#FFFFFF" stroke="#F87171" stroke-width="1.4"/>
+      </g>
+      <rect x="1366" y="336" width="52" height="19" rx="4.5" fill="#FEF2F2" stroke="#F87171" stroke-width="1.1"/>
+      <text x="1392" y="349.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B91C1C">MODEL</text>
+      <text x="1426" y="350" font-size="13" font-weight="700" fill="#0F172A">受限模型推理</text>
+      <text x="1676" y="349.5" text-anchor="end" font-size="10.8" font-weight="700" fill="#DC2626">无主表直写权</text>
+      <line x1="1366" y1="362" x2="1676" y2="362" stroke="#FEE2E2" stroke-width="1.1"/>
+      <text x="1366" y="384" font-size="11.3" fill="#334155">· 仅读显式 $ref 实参与可披露契约，local_only 隐藏</text>
+      <text x="1366" y="406" font-size="11.3" fill="#334155">· 无关个人陈设对提示词增量恒为 0 B</text>
+      <text x="1366" y="428" font-size="11.3" font-weight="600" fill="#991B1B">· 仅产出候选 Proposal 或决议草稿回流算子核验</text>
+
+      <!-- Channel 2: Human Adjudication & In-place Takeover -->
+      <g filter="url(#card-shadow)">
+        <rect x="1352" y="461" width="338" height="122" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+      </g>
+      <rect x="1366" y="473" width="54" height="19" rx="4.5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1"/>
+      <text x="1393" y="486.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">HUMAN</text>
+      <text x="1427" y="487" font-size="12.6" font-weight="700" fill="#0F172A">人工裁决与原位接手</text>
+      <rect x="1548" y="473" width="130" height="19" rx="9.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+      <text x="1613" y="486.5" text-anchor="middle" font-size="9.7" font-weight="700" fill="#92400E">人手输入 · 单次拍板</text>
+      <line x1="1366" y1="499" x2="1678" y2="499" stroke="#FEF3C7" stroke-width="1.1"/>
+      <text x="1366" y="521" font-size="11" fill="#334155">· 携冲突证据与 Proposal 原位试探；跨视图严格单次有效拍板</text>
+      <text x="1366" y="543" font-size="10.9" fill="#334155">· 经 Gate 核验 actor:"human" 入账（支持同槽多轮消歧 subKey）</text>
+      <text x="1366" y="565" font-size="11" font-weight="600" fill="#92400E">· 受控交付槽位校验原决定，拦截模型偷换与旁路代答</text>
+
+      <!-- Channel 3: External Irreversible Release -->
+      <g filter="url(#card-shadow)">
+        <rect x="1352" y="598" width="338" height="122" rx="9" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+      </g>
+      <rect x="1366" y="610" width="68" height="19" rx="4.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+      <text x="1400" y="623.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">EXTERNAL</text>
+      <text x="1441" y="624" font-size="12.6" font-weight="700" fill="#0F172A">外部不可逆放行</text>
+      <rect x="1536" y="610" width="142" height="19" rx="9.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
+      <text x="1607" y="623.5" text-anchor="middle" font-size="9.7" font-weight="700" fill="#92400E">人手输入 · 本人 Signoff</text>
+      <line x1="1366" y1="636" x2="1678" y2="636" stroke="#FEE2E2" stroke-width="1.1"/>
+      <text x="1366" y="658" font-size="10.9" fill="#334155">· 放行前提：Base@head 备齐 + 本人 Signoff 经 Gate 核验入账</text>
+      <text x="1366" y="680" font-size="10.9" fill="#334155">· 调用前落盘 in_flight（崩溃转 unknown 停机防重发，绝不谎报）</text>
+      <text x="1366" y="702" font-size="10.9" font-weight="600" fill="#991B1B">· 获回执才标 confirmed；新委托 epoch+1 配新签发受控执行</text>
+
+      <!-- Right Return Spine (3 Controlled Channels -> Bottom Inbound Verification Gate) -->
+      <path d="M 1690 385 L 1702 385 Q 1708 385 1708 391 L 1708 734" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <line x1="1690" y1="522" x2="1708" y2="522" stroke="#DC2626" stroke-width="1.8"/>
+      <line x1="1690" y1="659" x2="1708" y2="659" stroke="#DC2626" stroke-width="1.8"/>
+      <circle cx="1708" cy="522" r="2.6" fill="#DC2626"/>
+      <circle cx="1708" cy="659" r="2.6" fill="#DC2626"/>
+
+      <!-- Bottom Gate Card: Inbound OCC Verification & Full Unit/Slot CAS Promotion Guard -->
+      <g filter="url(#card-shadow)">
+        <rect x="1322" y="738" width="394" height="182" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+      </g>
+      <rect x="1336" y="751" width="90" height="20" rx="5" fill="#DC2626"/>
+      <text x="1381" y="765" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">GATE · VERIFY</text>
+      <text x="1434" y="766" font-size="13.2" font-weight="700" fill="#7F1D1D">入站防过期与全单元/槽位 CAS 保护</text>
+      <line x1="1336" y1="779" x2="1702" y2="779" stroke="#FECACA" stroke-width="1.1"/>
+
+      <text x="1336" y="799" font-size="10.9" fill="#334155">· 异步 OCC 防过期：返回时复核活跃根、epoch 与输入摘要，过期即丢弃</text>
+      <text x="1336" y="820" font-size="10.9" fill="#334155">· 内核自动采集候选 readSet + 全单元/槽位 CAS（含存在与元数据）：</text>
+      <text x="1344" y="840" font-size="10.9" fill="#334155">核对至 head 读写集，无交集原子合入（禁非人工改 root / local_only）</text>
+      <text x="1344" y="860" font-size="10.9" font-weight="700" fill="#991B1B">有交集则拦截覆盖、保留人手新改动，并转入 conflict 待人裁决</text>
+      <rect x="1336" y="881" width="366" height="25" rx="5" fill="#FEF2F2"/>
+      <text x="1519" y="897.5" text-anchor="middle" font-size="10.3" font-weight="700" fill="#7F1D1D">核验入账：拍板/决议 -&gt; resolutions | 采纳 -&gt; unit_versions | 回执 -&gt; receipts</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- ZONE 5 (BOTTOM): 单向依赖工程与跨形态演进底座                         -->
+    <!-- =================================================================== -->
+    <g id="zone-bottom-base">
+      <rect x="28" y="966" width="1704" height="92" rx="12" fill="#F5F5F4" stroke="#D6D3D1" stroke-width="1.7" stroke-dasharray="6 4"/>
+
+      <rect x="46" y="955" width="278" height="22" rx="11" fill="#FAFAF9" stroke="#A8A29E" stroke-width="1.3"/>
+      <text x="185" y="970" text-anchor="middle" font-size="11" font-weight="700" fill="#44403C">单向依赖工程底座 · 跨形态演进契约</text>
+
+      <rect x="1164" y="955" width="552" height="22" rx="11" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+      <text x="1440" y="970" text-anchor="middle" font-size="10.6" font-weight="600" fill="#57534E">右向左单向无环：SEED 与 VIEWS 并列依赖 ops-std / kernel（彼此零依赖，由本地宿主装配）</text>
+
+      <!-- Package 1: @towardyou/kernel -->
+      <g filter="url(#card-shadow)">
+        <rect x="44" y="984" width="388" height="62" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.7"/>
+      </g>
+      <rect x="56" y="995" width="46" height="18" rx="4" fill="#0F172A"/>
+      <text x="79" y="1008" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">CORE</text>
+      <text x="110" y="1009" font-size="12.8" font-weight="800" fill="#0F172A">@towardyou/kernel<tspan dx="8" font-size="11" font-weight="600" fill="#1D4ED8">四原语微内核 (&lt; 800 LOC)</tspan></text>
+      <text x="56" y="1032" font-size="10.8" fill="#475569">SQLite WAL + CAS · 按需早停 · 受限 put · Gate | 无头全量回归 &lt; 1s</text>
+
+      <line x1="478" y1="1015" x2="436" y2="1015" stroke="#57534E" stroke-width="2" marker-end="url(#arrow-stone)"/>
+      <text x="457" y="1006" text-anchor="middle" font-size="9.8" font-weight="600" fill="#57534E">依赖</text>
+
+      <!-- Package 2: @towardyou/ops-std -->
+      <g filter="url(#card-shadow)">
+        <rect x="480" y="984" width="364" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      </g>
+      <rect x="492" y="995" width="40" height="18" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1"/>
+      <text x="512" y="1008" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">OPS</text>
+      <text x="540" y="1009" font-size="12.8" font-weight="700" fill="#0F172A">@towardyou/ops-std<tspan dx="8" font-size="11" font-weight="500" fill="#64748B">标准可插拔算子包</tspan></text>
+      <text x="492" y="1032" font-size="10.8" fill="#475569">几何遮挡 · 可逆运动学 · 流式 pick/filter · 文本与受控交付核验</text>
+
+      <!-- Parallel Convergence Arrow: [SEED || VIEWS] -> OPS / CORE -->
+      <line x1="918" y1="1015" x2="848" y2="1015" stroke="#57534E" stroke-width="2.1" marker-end="url(#arrow-stone)"/>
+      <text x="883" y="1005" text-anchor="middle" font-size="9.8" font-weight="700" fill="#44403C">并列依赖</text>
+      <text x="883" y="1032" text-anchor="middle" font-size="9.2" font-weight="600" fill="#57534E">ops-std/kernel</text>
+
+      <!-- Parallel Upper Packages Frame: SEED & VIEWS (Zero mutual dependency, assembled by local host) -->
+      <rect x="920" y="979" width="796" height="72" rx="10" fill="#FAF8F6" stroke="#78716C" stroke-width="1.3" stroke-dasharray="5 3"/>
+
+      <!-- Package 3A (Parallel Peer): @towardyou/bootstrap -->
+      <g filter="url(#card-shadow)">
+        <rect x="928" y="984" width="352" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      </g>
+      <rect x="939" y="995" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+      <text x="961" y="1008" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SEED</text>
+      <text x="990" y="1009" font-size="12.6" font-weight="700" fill="#0F172A">@towardyou/bootstrap<tspan dx="6" font-size="10.8" font-weight="500" fill="#64748B">公开种子数据</tspan></text>
+      <text x="939" y="1032" font-size="10.6" fill="#475569">纯公开 Overlay 注入默认空间与可拆改搭档复合 Unit</text>
+
+      <!-- Explicit Zero-Dependency & Local Host Assembly Separator (NO arrow from VIEWS to SEED!) -->
+      <rect x="1289" y="995" width="58" height="18" rx="4" fill="#E7E5E4" stroke="#A8A29E" stroke-width="1"/>
+      <text x="1318" y="1008" text-anchor="middle" font-size="9.1" font-weight="700" fill="#44403C">彼此零依赖</text>
+      <text x="1318" y="1031" text-anchor="middle" font-size="9.5" font-weight="600" fill="#57534E">宿主装配</text>
+
+      <!-- Package 3B (Parallel Peer): @towardyou/views-* -->
+      <g filter="url(#card-shadow)">
+        <rect x="1356" y="984" width="352" height="62" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+      </g>
+      <rect x="1367" y="995" width="48" height="18" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+      <text x="1391" y="1008" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">VIEWS</text>
+      <text x="1422" y="1009" font-size="12.6" font-weight="700" fill="#0F172A">@towardyou/views-*<tspan dx="6" font-size="10.8" font-weight="500" fill="#64748B">2d/3d/xr 无状态视图</tspan></text>
+      <text x="1367" y="1032" font-size="10.6" fill="#475569">挂载 view 根的投影与手势算子；卸载视图无头运行结果一致</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- INTER-ZONE CLOSED-LOOP FLOW ARROWS & CLEAN STEP BADGES (1..6)       -->
+    <!-- =================================================================== -->
+    <g id="inter-zone-flows">
+      <!-- [1] Left Viewports -> Center-Top Scratch (Corridor L<->C: x=316..448, cx=382) -->
+      <line x1="316" y1="214" x2="444" y2="214" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+      <rect x="331" y="187" width="16" height="16" rx="4" fill="#2563EB"/>
+      <text x="339" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+      <text x="353" y="199" font-size="11" font-weight="700" fill="#1D4ED8">指针/手势试探</text>
+      <text x="382" y="233" text-anchor="middle" font-size="10.2" font-weight="600" fill="#3B82F6">反写 Scratch (put)</text>
+
+      <!-- [2] Center-Top Operator.get -> Left Viewports (cx=382, sole projection path) -->
+      <line x1="448" y1="336" x2="320" y2="336" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+      <rect x="331" y="293" width="16" height="16" rx="4" fill="#2563EB"/>
+      <text x="339" y="305" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+      <text x="353" y="305" font-size="10.6" font-weight="700" fill="#1D4ED8">60fps 派生直驱</text>
+      <text x="382" y="323" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1D4ED8">与 view 根同源投影</text>
+      <text x="382" y="354" text-anchor="middle" font-size="9.6" font-weight="600" fill="#2563EB">Scratch 试探 · 已落盘 Unit</text>
+      <text x="382" y="369" text-anchor="middle" font-size="9.6" font-weight="600" fill="#3B82F6">候选叠层 · 姿态与待决证据</text>
+
+      <!-- [3] Left Viewports -> Center-Bottom Authority (cx=382, direct spatial commit & $ref rewiring) -->
+      <line x1="316" y1="548" x2="444" y2="548" stroke="#0F172A" stroke-width="2.3" marker-end="url(#arrow-slate)"/>
+      <rect x="323" y="521" width="16" height="16" rx="4" fill="#0F172A"/>
+      <text x="331" y="533" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+      <text x="344" y="533" font-size="10.4" font-weight="700" fill="#0F172A">试探确认落盘与重组</text>
+      <text x="382" y="566" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">Scratch 落定 (rev+1)</text>
+      <text x="382" y="581" text-anchor="middle" font-size="9.8" font-weight="600" fill="#475569">重连 $ref · cloneRecipe</text>
+
+      <!-- [4] Center-Bottom Authority -> Center-Top Engine (Vertical gap y=414..468) -->
+      <line x1="592" y1="468" x2="592" y2="418" stroke="#0F172A" stroke-width="2" marker-end="url(#arrow-slate)"/>
+      <text x="604" y="446" font-size="11" font-weight="600" fill="#334155">读 Base@head 基线</text>
+
+      <line x1="846" y1="468" x2="846" y2="418" stroke="#1E3A8A" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+      <rect x="858" y="433" width="16" height="16" rx="4" fill="#1E3A8A"/>
+      <text x="866" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+      <text x="880" y="445.5" font-size="11.2" font-weight="700" fill="#1E3A8A">按需拉取 Unit · 四态 Overlay · 已缓存决议</text>
+
+      <!-- [5] Center-Top Operator.get -> Right Gate Dispatch (Corridor C<->R: x=1176..1308, cx=1241) -->
+      <line x1="1176" y1="224" x2="1318" y2="224" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+      <rect x="1194" y="197" width="16" height="16" rx="4" fill="#DC2626"/>
+      <text x="1202" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">5</text>
+      <text x="1215" y="209" font-size="11" font-weight="700" fill="#B91C1C">Pending 委托</text>
+      <text x="1241" y="243" text-anchor="middle" font-size="10.2" font-weight="600" fill="#991B1B">活跃 task 根触发</text>
+
+      <!-- [6] Right Gate Verify -> Center-Bottom Authority (Corridor C<->R: cx=1241) -->
+      <line x1="1322" y1="836" x2="1180" y2="836" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+      <rect x="1196" y="809" width="16" height="16" rx="4" fill="#DC2626"/>
+      <text x="1204" y="821" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">6</text>
+      <text x="1217" y="821" font-size="11" font-weight="700" fill="#B91C1C">受控核验写回</text>
+      <text x="1241" y="855" text-anchor="middle" font-size="9.9" font-weight="600" fill="#991B1B">拍板/决议/回执 · 全 CAS</text>
+    </g>
+
+  </g>
+</svg>
