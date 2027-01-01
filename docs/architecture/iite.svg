@@ -325,91 +325,91 @@
       <rect x="1494" y="107" width="230" height="22" rx="11" fill="#DC2626"/>
       <text x="1609" y="121.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">严禁模型与外部效应绕过门禁直写权威库</text>
 
-      <!-- Top Gate Card: Outbound Intercept, Epoch Idempotency & OCap Dispatch -->
+      <!-- Top Gate Card: Outbound Pending Dispatch, Epoch Idempotency & OCap Slicing -->
       <g filter="url(#card-shadow)">
-        <rect x="1322" y="140" width="394" height="162" rx="10" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.6"/>
+        <rect x="1322" y="140" width="398" height="158" rx="10" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.6"/>
       </g>
-      <rect x="1336" y="153" width="96" height="20" rx="5" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.1"/>
-      <text x="1384" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">GATE · DISPATCH</text>
-      <text x="1440" y="168" font-size="13.5" font-weight="700" fill="#7F1D1D">出站拦截与纪元幂等关卡</text>
-      <line x1="1336" y1="181" x2="1702" y2="181" stroke="#FECACA" stroke-width="1.1"/>
+      <rect x="1336" y="152" width="96" height="20" rx="5" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.1"/>
+      <text x="1384" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">GATE · DISPATCH</text>
+      <text x="1440" y="167" font-size="13.1" font-weight="700" fill="#7F1D1D">出站派发与纪元幂等关卡（5a Pending）</text>
+      <line x1="1336" y1="179" x2="1706" y2="179" stroke="#FECACA" stroke-width="1.1"/>
 
-      <text x="1336" y="203" font-size="11.1" fill="#334155">· 边界隔离：拦截一切 Scratch / Proposal 与 view / watch 副作用</text>
-      <text x="1336" y="226" font-size="10.7" fill="#334155">· 决定归属：rootId:epoch 绑 callKey / intentKey，共享方法不串答</text>
-      <text x="1336" y="249" font-size="11.1" fill="#334155">· 最小披露：按 contract 裁剪显式 $ref 切片后分流三类通道</text>
-      <rect x="1336" y="266" width="366" height="24" rx="5" fill="#FEF2F2"/>
-      <text x="1519" y="282" text-anchor="middle" font-size="10.8" font-weight="700" fill="#B91C1C">纯求值图跨越非确定性推理与外部不可逆动作的唯一窄口</text>
+      <text x="1336" y="200" font-size="11" fill="#334155">· 边界隔离：拦截一切 Scratch / Proposal 与 view / watch 副作用</text>
+      <text x="1336" y="222" font-size="10.7" fill="#334155">· 决定归属：rootId:epoch 绑 callKey / intentKey，共享方法不串答</text>
+      <text x="1336" y="244" font-size="11" fill="#334155">· 最小披露：按 contract 裁剪显式 $ref 切片（local_only 污点阻断）</text>
+      <rect x="1336" y="261" width="370" height="24" rx="5" fill="#FEF2F2"/>
+      <text x="1521" y="277" text-anchor="middle" font-size="10.4" font-weight="700" fill="#B91C1C">仅分流 5a Pending 请求至三通道；5b 受托采纳沿门禁左轨直通核验</text>
 
-      <!-- Left Dispatch Spine (Top Gate -> 3 Controlled Channels) -->
-      <path d="M 1332 302 L 1332 653 Q 1332 659 1338 659 L 1350 659" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
-      <line x1="1332" y1="385" x2="1350" y2="385" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
-      <line x1="1332" y1="522" x2="1350" y2="522" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
-      <circle cx="1332" cy="385" r="2.6" fill="#DC2626"/>
-      <circle cx="1332" cy="522" r="2.6" fill="#DC2626"/>
+      <!-- [5a] Pending Dispatch Spine (Top Gate -> 3 Controlled Channels at x=1346) -->
+      <path d="M 1346 298 L 1346 653 Q 1346 659 1352 659 L 1360 659" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <line x1="1346" y1="385" x2="1360" y2="385" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <line x1="1346" y1="522" x2="1360" y2="522" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <circle cx="1346" cy="385" r="2.5" fill="#DC2626"/>
+      <circle cx="1346" cy="522" r="2.5" fill="#DC2626"/>
 
       <!-- Channel 1: Restricted Model Inference -->
       <g filter="url(#card-shadow)">
-        <rect x="1352" y="324" width="338" height="122" rx="9" fill="#FFFFFF" stroke="#F87171" stroke-width="1.4"/>
+        <rect x="1362" y="324" width="334" height="122" rx="9" fill="#FFFFFF" stroke="#F87171" stroke-width="1.4"/>
       </g>
-      <rect x="1366" y="336" width="52" height="19" rx="4.5" fill="#FEF2F2" stroke="#F87171" stroke-width="1.1"/>
-      <text x="1392" y="349.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B91C1C">MODEL</text>
-      <text x="1426" y="350" font-size="13" font-weight="700" fill="#0F172A">受限模型推理</text>
-      <text x="1676" y="349.5" text-anchor="end" font-size="10.8" font-weight="700" fill="#DC2626">无主表直写权</text>
-      <line x1="1366" y1="362" x2="1676" y2="362" stroke="#FEE2E2" stroke-width="1.1"/>
-      <text x="1366" y="384" font-size="11.3" fill="#334155">· 仅读显式 $ref 实参与可披露契约，local_only 隐藏</text>
-      <text x="1366" y="406" font-size="11.3" fill="#334155">· 无关个人陈设对提示词增量恒为 0 B</text>
-      <text x="1366" y="428" font-size="11.3" font-weight="600" fill="#991B1B">· 仅产出候选 Proposal 或决议草稿回流算子核验</text>
+      <rect x="1375" y="336" width="52" height="19" rx="4.5" fill="#FEF2F2" stroke="#F87171" stroke-width="1.1"/>
+      <text x="1401" y="349.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B91C1C">MODEL</text>
+      <text x="1435" y="350" font-size="13" font-weight="700" fill="#0F172A">受限模型推理</text>
+      <text x="1683" y="349.5" text-anchor="end" font-size="10.8" font-weight="700" fill="#DC2626">无主表直写权</text>
+      <line x1="1375" y1="362" x2="1683" y2="362" stroke="#FEE2E2" stroke-width="1.1"/>
+      <text x="1375" y="384" font-size="11.1" fill="#334155">· 仅读显式 $ref 实参与可披露契约，local_only 隐藏</text>
+      <text x="1375" y="406" font-size="11.1" fill="#334155">· 无关个人陈设对提示词增量恒为 0 B</text>
+      <text x="1375" y="428" font-size="11.1" font-weight="600" fill="#991B1B">· 仅产出候选 Proposal 或决议草稿回流算子核验</text>
 
       <!-- Channel 2: Human Adjudication & In-place Takeover -->
       <g filter="url(#card-shadow)">
-        <rect x="1352" y="461" width="338" height="122" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+        <rect x="1362" y="461" width="334" height="122" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
       </g>
-      <rect x="1366" y="473" width="54" height="19" rx="4.5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1"/>
-      <text x="1393" y="486.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">HUMAN</text>
-      <text x="1427" y="487" font-size="12.6" font-weight="700" fill="#0F172A">人工裁决与原位接手</text>
-      <rect x="1548" y="473" width="130" height="19" rx="9.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
-      <text x="1613" y="486.5" text-anchor="middle" font-size="9.7" font-weight="700" fill="#92400E">人手输入 · 单次拍板</text>
-      <line x1="1366" y1="499" x2="1678" y2="499" stroke="#FEF3C7" stroke-width="1.1"/>
-      <text x="1366" y="521" font-size="11" fill="#334155">· 携冲突证据与 Proposal 原位试探；跨视图严格单次有效拍板</text>
-      <text x="1366" y="543" font-size="10.9" fill="#334155">· 经 Gate 核验 actor:"human" 入账（支持同槽多轮消歧 subKey）</text>
-      <text x="1366" y="565" font-size="11" font-weight="600" fill="#92400E">· 受控交付槽位校验原决定，拦截模型偷换与旁路代答</text>
+      <rect x="1375" y="473" width="54" height="19" rx="4.5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1"/>
+      <text x="1402" y="486.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">HUMAN</text>
+      <text x="1436" y="487" font-size="12.6" font-weight="700" fill="#0F172A">人工裁决与原位接手</text>
+      <rect x="1555" y="473" width="128" height="19" rx="9.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+      <text x="1619" y="486.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400E">人手输入 · 单次拍板</text>
+      <line x1="1375" y1="499" x2="1683" y2="499" stroke="#FEF3C7" stroke-width="1.1"/>
+      <text x="1375" y="521" font-size="10.8" fill="#334155">· 携证据与 Proposal 试探；挑方案与布尔事实复核严格分立</text>
+      <text x="1375" y="543" font-size="10.8" fill="#334155">· 经 Gate 核验 actor:"human" 入账（多轮消歧与候选级 subKey）</text>
+      <text x="1375" y="565" font-size="10.8" font-weight="600" fill="#92400E">· 受控交付槽位校验原决定，拦截模型偷换与旁路代答</text>
 
       <!-- Channel 3: External Irreversible Release -->
       <g filter="url(#card-shadow)">
-        <rect x="1352" y="598" width="338" height="122" rx="9" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+        <rect x="1362" y="598" width="334" height="122" rx="9" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
       </g>
-      <rect x="1366" y="610" width="68" height="19" rx="4.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
-      <text x="1400" y="623.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">EXTERNAL</text>
-      <text x="1441" y="624" font-size="12.6" font-weight="700" fill="#0F172A">外部不可逆放行</text>
-      <rect x="1536" y="610" width="142" height="19" rx="9.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
-      <text x="1607" y="623.5" text-anchor="middle" font-size="9.7" font-weight="700" fill="#92400E">人手输入 · 本人 Signoff</text>
-      <line x1="1366" y1="636" x2="1678" y2="636" stroke="#FEE2E2" stroke-width="1.1"/>
-      <text x="1366" y="658" font-size="10.9" fill="#334155">· 放行前提：Base@head 备齐 + 本人 Signoff 经 Gate 核验入账</text>
-      <text x="1366" y="680" font-size="10.9" fill="#334155">· 调用前落盘 in_flight（崩溃转 unknown 停机防重发，绝不谎报）</text>
-      <text x="1366" y="702" font-size="10.9" font-weight="600" fill="#991B1B">· 获回执才标 confirmed；新委托 epoch+1 配新签发受控执行</text>
+      <rect x="1375" y="610" width="68" height="19" rx="4.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+      <text x="1409" y="623.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">EXTERNAL</text>
+      <text x="1450" y="624" font-size="12.6" font-weight="700" fill="#0F172A">外部不可逆放行</text>
+      <rect x="1543" y="610" width="140" height="19" rx="9.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
+      <text x="1613" y="623.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400E">人手输入 · 本人 Signoff</text>
+      <line x1="1375" y1="636" x2="1683" y2="636" stroke="#FEE2E2" stroke-width="1.1"/>
+      <text x="1375" y="658" font-size="10.5" fill="#334155">· 放行前提：Base@head 备齐 + 本人 Signoff 经 Gate 核验入账</text>
+      <text x="1375" y="680" font-size="10.5" fill="#334155">· 调用前落盘 in_flight（崩溃转 unknown 停机防重发，绝不谎报）</text>
+      <text x="1375" y="702" font-size="10.5" font-weight="600" fill="#991B1B">· 获回执才标 confirmed；新委托 epoch+1 配新签发受控执行</text>
 
-      <!-- Right Return Spine (3 Controlled Channels -> Bottom Inbound Verification Gate) -->
-      <path d="M 1690 385 L 1702 385 Q 1708 385 1708 391 L 1708 734" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
-      <line x1="1690" y1="522" x2="1708" y2="522" stroke="#DC2626" stroke-width="1.8"/>
-      <line x1="1690" y1="659" x2="1708" y2="659" stroke="#DC2626" stroke-width="1.8"/>
-      <circle cx="1708" cy="522" r="2.6" fill="#DC2626"/>
-      <circle cx="1708" cy="659" r="2.6" fill="#DC2626"/>
+      <!-- Right Return Spine (3 Controlled Channels -> Bottom Inbound Verification Gate at x=1712) -->
+      <path d="M 1696 385 L 1706 385 Q 1712 385 1712 391 L 1712 734" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <line x1="1696" y1="522" x2="1712" y2="522" stroke="#DC2626" stroke-width="1.8"/>
+      <line x1="1696" y1="659" x2="1712" y2="659" stroke="#DC2626" stroke-width="1.8"/>
+      <circle cx="1712" cy="522" r="2.5" fill="#DC2626"/>
+      <circle cx="1712" cy="659" r="2.5" fill="#DC2626"/>
 
-      <!-- Bottom Gate Card: Inbound OCC Verification & Full Unit/Slot CAS Promotion Guard -->
+      <!-- Bottom Gate Card: Inbound OCC, Express AdoptEnvelope Re-Verification & Full Unit/Slot CAS -->
       <g filter="url(#card-shadow)">
-        <rect x="1322" y="738" width="394" height="182" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+        <rect x="1320" y="738" width="400" height="182" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
       </g>
-      <rect x="1336" y="751" width="90" height="20" rx="5" fill="#DC2626"/>
-      <text x="1381" y="765" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">GATE · VERIFY</text>
-      <text x="1434" y="766" font-size="13.2" font-weight="700" fill="#7F1D1D">入站防过期与全单元/槽位 CAS 保护</text>
-      <line x1="1336" y1="779" x2="1702" y2="779" stroke="#FECACA" stroke-width="1.1"/>
+      <rect x="1334" y="751" width="90" height="20" rx="5" fill="#DC2626"/>
+      <text x="1379" y="765" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">GATE · VERIFY</text>
+      <text x="1432" y="766" font-size="12.9" font-weight="700" fill="#7F1D1D">入站防过期、受托直通重验与全单元 CAS</text>
+      <line x1="1334" y1="779" x2="1706" y2="779" stroke="#FECACA" stroke-width="1.1"/>
 
-      <text x="1336" y="799" font-size="10.9" fill="#334155">· 异步 OCC 防过期：返回时复核活跃根、epoch 与输入摘要，过期即丢弃</text>
-      <text x="1336" y="820" font-size="10.6" fill="#334155">· 受托采纳：复核活跃 task(rootId,epoch) 显式 adopt_proposal 授权与检查通过</text>
-      <text x="1344" y="840" font-size="10.6" fill="#334155">经 (baseRev,head] 全单元/槽位 CAS 原子合入并同事务置 active:false 完结</text>
-      <text x="1344" y="860" font-size="10.8" font-weight="700" fill="#991B1B">前提失效或写冲突则拦截覆盖、保留人手新改动，转入 conflict 待人裁决</text>
-      <rect x="1336" y="881" width="366" height="25" rx="5" fill="#FEF2F2"/>
-      <text x="1519" y="897.5" text-anchor="middle" font-size="10.3" font-weight="700" fill="#7F1D1D">核验入账：拍板/决议 -&gt; resolutions | 采纳 -&gt; unit_versions | 回执 -&gt; receipts</text>
+      <text x="1334" y="799" font-size="10.4" fill="#334155">· 5a 异步入站 OCC：返回时复核活跃 task 根、epoch 与输入摘要，过期即丢弃</text>
+      <text x="1334" y="820" font-size="10.2" fill="#334155">· 5b 受托采纳直通：复核活跃 task(rootId,epoch) 不可伪造 adopt_proposal 授权、</text>
+      <text x="1342" y="840" font-size="10.2" fill="#334155">锁定规则未改与当刻重验全过，(baseRev,head] 全 CAS 合入并置 active:false</text>
+      <text x="1334" y="860" font-size="10.3" font-weight="700" fill="#991B1B">· 冲突保护：前提失效或写冲突则拦截覆盖、保留人手新改，转 conflict 待人裁决</text>
+      <rect x="1334" y="881" width="372" height="25" rx="5" fill="#FEF2F2"/>
+      <text x="1520" y="897.5" text-anchor="middle" font-size="10.3" font-weight="700" fill="#7F1D1D">核验入账：拍板/决议 -&gt; resolutions | 受托采纳 -&gt; unit_versions | 回执 -&gt; receipts</text>
     </g>
 
     <!-- =================================================================== -->
@@ -514,19 +514,29 @@
       <text x="866" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
       <text x="880" y="445.5" font-size="11.2" font-weight="700" fill="#1E3A8A">按需拉取 Unit · 四态 Overlay · 已缓存决议</text>
 
-      <!-- [5] Center-Top Operator.get -> Right Gate Dispatch (Corridor C<->R: x=1176..1308, cx=1242) -->
-      <line x1="1176" y1="224" x2="1318" y2="224" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
-      <rect x="1182" y="197" width="15" height="15" rx="4" fill="#DC2626"/>
-      <text x="1189.5" y="208.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">5</text>
-      <text x="1201" y="208.8" font-size="10.2" font-weight="700" fill="#B91C1C">Pending / 受托采纳</text>
-      <text x="1242" y="242" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991B1B">活跃 task 根按连接触发</text>
+      <!-- [5a] Center-Top Operator.get -> Right Gate Dispatch (Pending outbound requests) -->
+      <line x1="1176" y1="214" x2="1318" y2="214" stroke="#DC2626" stroke-width="2.3" marker-end="url(#arrow-red)"/>
+      <rect x="1182" y="187" width="21" height="16" rx="4" fill="#DC2626"/>
+      <text x="1192.5" y="199" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5a</text>
+      <text x="1208" y="199" font-size="10.3" font-weight="700" fill="#B91C1C">Pending 待决派发</text>
+      <text x="1241" y="232" text-anchor="middle" font-size="9.2" font-weight="600" fill="#991B1B">活跃 task 根需推理/拍板/外发</text>
+
+      <!-- [5b] Center-Top Operator.get -> Express Gate Bypass Track -> Bottom Gate Verify (Ready AdoptEnvelope / Offline Zero-LLM) -->
+      <path d="M 1176 352 L 1320 352 Q 1326 352 1326 358 L 1326 734" fill="none" stroke="#1E3A8A" stroke-width="2.3" marker-end="url(#arrow-indigo)"/>
+      <rect x="1182" y="325" width="21" height="16" rx="4" fill="#1E3A8A"/>
+      <text x="1192.5" y="337" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">5b</text>
+      <text x="1208" y="337" font-size="10.3" font-weight="700" fill="#1E3A8A">Ready 受托采纳</text>
+      <text x="1241" y="370" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1E3A8A">AdoptEnvelope 门禁直通</text>
+      <text x="1241" y="386" text-anchor="middle" font-size="9.1" font-weight="600" fill="#1D4ED8">绕过三通道（含离线完赛）</text>
+      <rect x="1317" y="512" width="18" height="20" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="1.2"/>
+      <text x="1326" y="525.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E3A8A">5b</text>
 
       <!-- [6] Right Gate Verify -> Center-Bottom Authority (Corridor C<->R: cx=1241) -->
-      <line x1="1322" y1="836" x2="1180" y2="836" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
-      <rect x="1196" y="809" width="16" height="16" rx="4" fill="#DC2626"/>
-      <text x="1204" y="821" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">6</text>
-      <text x="1217" y="821" font-size="11" font-weight="700" fill="#B91C1C">受控核验写回</text>
-      <text x="1241" y="855" text-anchor="middle" font-size="9.9" font-weight="600" fill="#991B1B">拍板/决议/回执 · 全 CAS</text>
+      <line x1="1320" y1="836" x2="1180" y2="836" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+      <rect x="1190" y="809" width="16" height="16" rx="4" fill="#DC2626"/>
+      <text x="1198" y="821" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">6</text>
+      <text x="1211" y="821" font-size="10.8" font-weight="700" fill="#B91C1C">受控核验写回</text>
+      <text x="1241" y="855" text-anchor="middle" font-size="9.7" font-weight="600" fill="#991B1B">决议/回执 · 采纳 CAS 完结</text>
     </g>
 
   </g>
