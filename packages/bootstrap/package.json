@@ -1,0 +1,11 @@
+{
+  "name": "@towardyou/bootstrap",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@towardyou/kernel": "*",
+    "@towardyou/ops-std": "*"
+  }
+}

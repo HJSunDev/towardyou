@@ -1,0 +1,12 @@
+{
+  "name": "@towardyou/views-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {".":"./index.ts","./api":"./api.ts"},
+  "dependencies": {
+    "@towardyou/kernel": "*",
+    "@towardyou/ops-std": "*",
+    "three": "0.180.0"
+  }
+}

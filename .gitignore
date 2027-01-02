@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.towardyou/
+.cache/
+.vite/
+*.tsbuildinfo
+*.sqlite*
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+test-results/
+playwright-report/

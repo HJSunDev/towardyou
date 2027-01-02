@@ -1,0 +1,33 @@
+{
+  "name": "towardyou",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^24.19.0 || ^26.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/start.mjs --dev",
+    "check": "node scripts/boundaries.ts && tsc --noEmit",
+    "test": "node scripts/regress.mjs",
+    "test:storage": "node tests/storage.ts",
+    "test:feedback": "node tests/feedback.ts",
+    "build": "vite build",
+    "test:browser": "node tests/browser.ts",
+    "bench": "node tests/cost.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "@types/node": "26",
+    "@babel/parser": "7",
+    "@types/three": "0.180.0",
+    "playwright-core": "1.55.0",
+    "vite": "7.3.1"
+  },
+  "optionalDependencies": {
+    "node-win-x64": "26.15.1"
+  }
+}

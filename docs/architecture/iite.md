@@ -53,7 +53,7 @@ interface SlotPtr {
   readonly $ref: UnitId;
   readonly slot: SlotName;
   readonly atRev?: Rev;     // 可选：零拷贝只读历史定格引用（固定读取 Base@atRev ⊕ ∅，禁止 put 反写）
-  readonly rootId?: RootId; // 可选：配合 atRev 指定优先回溯该委托根在 rev <= atRev 的已落定决议/回执
+  readonly rootId?: RootId; // 指明定格委托。按当时的 rootId 与 epoch 精确查账，禁止借用其他委托或轮次
   readonly lazy?: boolean;  // 可选：延迟能力引用（校验已绑定后不急切求值，向算子签发本槽位专属 SlotHandle）
   readonly live?: boolean;  // 可选：观察/检查接入实时现场材料的输入边（UI 接入 UnitContract.accepts 材料插孔时自动绑定）；在锁 pinnedRev 的 task（含 evalInOverlay）中切换至 Base@head ⊕ Proposal（@atRev 定格内全程钳位于 Base@atRev）
 }
@@ -162,8 +162,8 @@ interface EvalContext {
   mintAdopt(proposal: Extract<Overlay, { readonly tier: "proposal" }>): AdoptEnvelope; // 仅对 allowAdopt: true 的 adopt_proposal 算子签发内核私有 WeakSet 登记的不可伪造采纳能力
   evalInOverlay(handle: SlotHandle, candidate: Overlay): Outcome; // 纯函数无跨调用副作用；同次 op.get 内已执行的 evalInOverlay 轨迹摘要自动拼入 lookupResolution 与 pending 的有效 inputDigest
   approveUnknown(handle: SlotHandle, candidate: Extract<Overlay, { readonly tier: "proposal" }>, subKey?: string): boolean; // 仅在同次 op.get 命中绑定该 (handle, candidate) 对应 subKey 的真实 actor === "human" 且值为 true 的决议时，将本次 value === "unknown" 检查标为人工核准
-  lookupResolution(expectedActor?: "model" | "human", subKey?: string): Outcome | null; // 在途 task 按 JSON.stringify([rootId, epoch, unitId, slot, digest, subKey ?? null]) 精确匹配；@atRev 快照通道用 json_extract 匹配槽位与摘要按 rev <= effRev 回溯（指定 SlotPtr.rootId 时优先匹配该根）
-  lookupReceipt(payloadDigest: Digest, targetHandle?: SlotHandle): Pick<ReceiptRow, "state" | "detail"> | null; // 按 JSON.stringify([rootId, epoch, unitId, slot, payloadDigest]) 匹配回执（@atRev 下用 json_extract 回溯）；跨单元查回执须传专属 lazy SlotHandle 并登记反向失效依赖
+  lookupResolution(expectedActor?: "model" | "human", subKey?: string): Outcome | null; // 完整键 [rootId, epoch, unitId, slot, digest, subKey ?? null]，定格时以目标根当时的 epoch 查询且 rev <= horizonRev
+  lookupReceipt(payloadDigest: Digest, targetHandle?: SlotHandle): Pick<ReceiptRow, "state" | "detail"> | null; // 完整键 [rootId, epoch, unitId, slot, payloadDigest]，定格仅取视界内最后一条。跨单元读取须有专属 lazy 句柄并登记依赖
 }
 
 interface Operator<Args = Record<string, unknown>, Out = unknown> {
@@ -265,7 +265,7 @@ SQLite 权威库仅维护 5 张物理表：`meta(k, v)` 记录单调递增修订
 
 围绕候选检查、挑选试看与受托正式落盘三种不同工作意图，`@towardyou/ops-std` 将标准流转算子严格拆分为三层可自由装卸的边界：
 
-1. **形状保持筛选与 `'unknown'` 临界布尔事实复核（`filter`）**：`filter` 只负责按条件判断事实真伪并筛选集合，绝不越权替下游做单选。绑定 `check`（`SlotHandle`）时，每个候选 `Proposal` 必须经 `ctx.evalInOverlay(check, candidate)` 实测（严禁任何包裹 `Proposal` 或伪造信封的非提案对象借 `verdict: true` 绕过检查）：确定性 `true` 保留，确定性 `false` 或局部 `conflict` 剔除；当检查遇到几何贴边或超出解析覆盖范围而诚实返回 `ready: "unknown"` 时，按 `(check, candidate)` 逐项派生确定性子键 `subKey`（`unk:...`）查询 `ctx.lookupResolution("human", subKey)`——凡存在未决项即汇总返回 `pending`（每条请求 `kind: "human"`、`subKey`、`options: [true, false]`，`payload` 携带 `{ check, candidate }`，支持同批多待定项并发呈递与单待定项答 `false` 合法否决）；人工答 `true` 时调用 `ctx.approveUnknown(check, candidate, subKey)` 登记该候选的该项检查获核准，并按**原始输入相对顺序**与确定性通过项一并保留（人工答 `false` 则剔除，全部未过或被否决返 `conflict: all_filtered`）。输入为候选列表 `Proposal[]` 时始终返回数组 `Proposal[]`（如 `A` 确定性通过、`B` 复核为 `true` 返回 `[A, B]`，`B` 复核为 `false` 返回 `[A]`，仅剩单项亦返回 `[B]` 而不自动获得采用授权）；输入为单个非数组 `Proposal`（如 `S -> pick_first -> filter` 或 `filter({ item })`）时，通过则原样返回该单个 `Proposal`，未过或人工答 `false` 则停在 `conflict: all_filtered` 绝不静默偷换次项。
+1. **形状保持筛选与 `'unknown'` 临界布尔事实复核（`filter`）**：`filter` 只负责按条件判断事实真伪并筛选集合，绝不越权替下游做单选。绑定 `check`（`SlotHandle`）时，每个候选 `Proposal` 必须经 `ctx.evalInOverlay(check, candidate)` 实测（严禁任何包裹 `Proposal` 或伪造信封的非提案对象借 `verdict: true` 绕过检查）：确定性 `true` 保留，确定性 `false` 或局部 `conflict` 剔除。合取条件中确定失败优先。能精确计算的零可见面积按几何事实判定，只有另行约定的零余量复核等未定条件才可提问。当检查返回 `ready: "unknown"` 时，按 `(check, candidate)` 逐项派生确定性子键 `subKey`（`unk:...`）查询 `ctx.lookupResolution("human", subKey)`——凡存在未决项即汇总返回 `pending`（每条请求 `kind: "human"`、`subKey`、`options: [true, false]`，`payload` 携带 `{ check, candidate }`，支持同批多待定项并发呈递与单待定项答 `false` 合法否决）；人工答 `true` 时调用 `ctx.approveUnknown(check, candidate, subKey)` 登记该候选的该项检查获核准，并按**原始输入相对顺序**与确定性通过项一并保留（人工答 `false` 则剔除，全部未过或被否决返 `conflict: all_filtered`）。输入为候选列表 `Proposal[]` 时始终返回数组 `Proposal[]`（如 `A` 确定性通过、`B` 复核为 `true` 返回 `[A, B]`，`B` 复核为 `false` 返回 `[A]`，仅剩单项亦返回 `[B]` 而不自动获得采用授权）；输入为单个非数组 `Proposal`（如 `S -> pick_first -> filter` 或 `filter({ item })`）时，通过则原样返回该单个 `Proposal`，未过或人工答 `false` 则停在 `conflict: all_filtered` 绝不静默偷换次项。
 2. **单项收敛挑选（`pick_first / human_pick / choose_one_or_ask`）**：统一从非空列表 `T[]` 中选出并返回**单个非数组元素 `T`**（空列表返 `conflict: empty`）。工作流以挑选算子结尾而未连接 `adopt_proposal` 时，`ready` 输出为裸 `Proposal`，代表将推荐方案递到人手边供 `view` 预览试摆（人确认后可以 `{ actor: "human" }` 手动采纳），主机右环绝不自动改写 `Base@head`。
 3. **显式受托采用（`adopt_proposal`）**：作为唯一声明 `allowAdopt: true` 的可装卸末端授权算子，仅接收非数组的单个合法 `Proposal` 并调用 `ctx.mintAdopt(proposal)` 签发内核私有 `WeakSet` 登记的不可伪造 `AdoptEnvelope` 能力（冷重启后实时重求 `root.target` 自动重新执行 `adopt_proposal` 签发合法能力，而任何模型输出或静态 `val` JSON 永无该能力标记），驱动主机右环经 `Gate.promoteProposal` 核验落盘并同事务停用该单次委托；若跳过挑选步直接将 `filter` 产出的数组（哪怕是长度为 1 的 `[B]`）连入 `adopt_proposal`，当场返回 `conflict: unpicked_proposal_list` 阻断晋升。
 
@@ -277,7 +277,7 @@ SQLite 权威库仅维护 5 张物理表：`meta(k, v)` 记录单调递增修订
 | :--- | :--- | :--- |
 | **多处共用同一定义**（共用能力、独立决定） | 多个槽位或独立 `task` 根的 `$ref` 共指同一 `UnitId` | 修改共享单元即同步影响全部新引用处；甲、乙两份独立 `task` 根共指同一挑选/方法单元时，因 `rootId` 不同天然拥有独立 `callKey`，甲选 A、乙选 B 各自独立保持 |
 | **拿走完整做法换材料再用** | `cloneRecipe(rootId, newParentId, prefix, rebind)` | 沿 `parentId` 克隆复合 `Unit` 子树，同步重映射内部 `slots` 与内部子单元 `root.target` 中的 `$ref`（含 `lazy: true` 高阶检查引用；克隆出的子 `task` 根重置 `active: false, pinnedRev: null, epoch: 0`）；未在 `rebind` 显式重绑的外部引用转为 `$unbound` 待绑缺口（返回 `unbound_external_ref`，绝不偷偷回读旧房间） |
-| **只留当刻静态结果或跨委托共用已拍板决定** | `takeSnapshot(refP, mode, opts?)`（或 `$ref` 引用已采纳产出槽位） | `'val'` 模式读取指定 `(rootId, epoch)`（传入 `opts.rootId` 时自动读取该根在 `snapRev` 的 `pinnedRev` 对齐求值视界；未传时按 `rev <= atRev` 回溯）的就绪值，遇未就绪槽位直接拒绝抓拍；`'atRev'` 模式绑定只读 `SlotPtr.atRev`（可选附 `rootId`），在快照通道内用 `json_extract` 精确匹配槽位与摘要（并按 `$[0] === rootId` 优先匹配指定委托根）按 `rev <= atRev` 回溯当刻决议与回执，`view` 与后续新 `task` 读取逐字节一致且永不退回 `pending` |
+| **只留当刻静态结果或跨委托共用已拍板决定** | `takeSnapshot(refP, mode, opts?)`（或 `$ref` 引用已采纳产出槽位） | `val` 只复制就绪值，未就绪拒绝抓拍。`atRev` 绑定只读历史视界。由明确的 `rootId` 或可确定归属的委托在该修订读取当时的 `epoch` 与 `pinnedRev`，以完整结构键及 `rev <= atRev` 回溯。归属不明不借用记录。当时未决就保持未决，已落定的决定与回执不受其他委托、后续轮次或重启影响 |
 
 若用户明确希望**多处共用同一次决定**：在**同一次联合委托内**，令多处分支槽位 `$ref` 共指同一选择子单元 `C`，因 `rootId + epoch + unitId` 完全相同而命中同一 `callKey`，只问人 **1 次**且多处同时生效（同一次委托内若需各自独立挑选，则用 `cloneRecipe` 克隆出两个独立 `unitId`）；**跨委托或长期共用同一已拍板结果**时，下游或乙委托通过 `$ref` 直接引用已采纳落盘的产出槽位或 `@atRev` 定格快照即可。`cloneRecipe` 克隆的是复合 `Unit` 子树结构而非单次执行轨迹，天然保证首次未走到的问人分支完整保留，且双页共指子单元与双克隆独立子单元的选择拓扑精确保持。
 

@@ -1,0 +1,13 @@
+{
+  "name": "@towardyou/kernel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./sqlite": "./sqlite.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.0.1"
+  }
+}
